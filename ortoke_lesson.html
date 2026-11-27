@@ -1,0 +1,1283 @@
+<meta charset="utf-8">
+<title>Виды искусства. Ортеке</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: warm craft-paper page with a cross-hatch band (textbook motif); category cards reuse the book's
+   three grammar colours (кто?/какой?/что делает?) literally, so the games visually quote the lesson itself.
+   All iconography is hand-drawn inline SVG (no emoji) — a line-icon set plus a stylised Ортеке mascot. */
+:root{
+  --bg:#FBF3E3; --surface:#FFFFFF; --surface-2:#F3E8D2; --surface-3:#EDE0C4;
+  --fg:#2B2320; --fg-muted:#6B5D4F;
+  --accent:#1D8C82; --accent-ink:#FFFFFF; --accent-2:#C97A3D; --accent-2-ink:#FFFFFF;
+  --line:#E3D3B3;
+  --good:#2F9E59; --good-bg:#DEF2E3; --bad:#D1483F; --bad-bg:#FBE3E0; --warn:#B9790F; --warn-bg:#FBEBCE;
+  --grp-a:#A9C9E8; --grp-a-ink:#153452; --grp-b:#BFE0B8; --grp-b-ink:#1E4420; --grp-c:#F3BBC9; --grp-c-ink:#5C1C2C;
+  --shadow:0 10px 24px -14px rgba(43,35,32,.35);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1714; --surface:#262019; --surface-2:#2F2821; --surface-3:#382F26;
+    --fg:#F3E9DA; --fg-muted:#C9B9A4;
+    --accent:#49C6B8; --accent-ink:#0B2A26; --accent-2:#E6975E; --accent-2-ink:#3A2111;
+    --line:#473B2E;
+    --good:#5FCB84; --good-bg:#1B3A26; --bad:#EC7A6D; --bad-bg:#3E2220; --warn:#E6BB55; --warn-bg:#3C2F14;
+    --grp-a:#2E4863; --grp-a-ink:#CFE4F6; --grp-b:#2C4530; --grp-b-ink:#CFEBD1; --grp-c:#4A2C38; --grp-c-ink:#F6D4DE;
+    --shadow:0 10px 24px -14px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1714; --surface:#262019; --surface-2:#2F2821; --surface-3:#382F26;
+  --fg:#F3E9DA; --fg-muted:#C9B9A4;
+  --accent:#49C6B8; --accent-ink:#0B2A26; --accent-2:#E6975E; --accent-2-ink:#3A2111;
+  --line:#473B2E;
+  --good:#5FCB84; --good-bg:#1B3A26; --bad:#EC7A6D; --bad-bg:#3E2220; --warn:#E6BB55; --warn-bg:#3C2F14;
+  --grp-a:#2E4863; --grp-a-ink:#CFE4F6; --grp-b:#2C4530; --grp-b-ink:#CFEBD1; --grp-c:#4A2C38; --grp-c-ink:#F6D4DE;
+  --shadow:0 10px 24px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:'Nunito',system-ui,sans-serif; font-size:16px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
+}
+h1,h2,h3,.disp{font-family:'Fredoka',system-ui,sans-serif; font-weight:600; text-wrap:balance}
+.muted{color:var(--fg-muted)}
+.wrap{max-width:1320px; margin:0 auto; width:100%}
+img{max-width:100%}
+button{font-family:inherit; cursor:pointer}
+textarea,input{font-family:inherit}
+
+/* ---- icon system (no emoji anywhere) ---- */
+svg.ico,svg.ico-lg,svg.nav-ico,svg.ico-xl{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; vertical-align:-4px}
+svg.ico{width:18px; height:18px}
+svg.nav-ico{width:19px; height:19px}
+svg.ico-lg{width:28px; height:28px; vertical-align:-7px}
+svg.ico-xl{width:52px; height:52px; stroke-width:1.5}
+svg.ico-star{width:22px; height:22px; fill:currentColor; stroke:none}
+.icon-circle{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--surface-2); color:var(--accent); flex:0 0 auto}
+.mascot{color:var(--accent); display:block}
+
+/* header */
+header.top{
+  position:sticky; top:0; z-index:20;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,var(--surface) 0%, var(--surface) 80%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.hatch{
+  height:10px; width:100%;
+  background-image:repeating-linear-gradient(45deg, var(--accent) 0 2px, transparent 2px 10px),
+                    repeating-linear-gradient(-45deg, var(--accent) 0 2px, transparent 2px 10px);
+  opacity:.55;
+}
+.top-inner{display:flex; align-items:center; gap:12px; padding:14px 0 10px}
+.top-inner .brand{display:flex; align-items:center; gap:10px}
+.top-inner h1{margin:0; font-size:1.25rem; line-height:1.15}
+.top-inner .tagline{margin:1px 0 0; font-size:.82rem; color:var(--fg-muted); font-weight:700}
+nav.tabs{display:flex; gap:6px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:thin}
+nav.tabs button{
+  display:inline-flex; align-items:center; gap:7px;
+  flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--fg);
+  border-radius:12px; padding:9px 14px; font-weight:700; font-size:.88rem; white-space:nowrap;
+  transition:background .15s,color .15s,transform .1s;
+}
+nav.tabs button:hover{transform:translateY(-1px)}
+nav.tabs button.active{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+
+main{padding:20px 0 56px; flex:1; display:flex; flex-direction:column; width:100%}
+section.tab{display:none}
+section.tab.active{display:flex; flex-direction:column; justify-content:center; flex:1}
+
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:18px;
+  padding:18px 20px; box-shadow:var(--shadow);
+}
+.section-head{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+.section-head h2{margin:0; font-size:1.35rem}
+.lede{color:var(--fg-muted); margin:0 0 18px}
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  border:none; border-radius:12px; padding:10px 18px; font-weight:700; font-size:.92rem;
+  background:var(--accent); color:var(--accent-ink); box-shadow:var(--shadow);
+}
+.btn:disabled{opacity:.4; cursor:default; box-shadow:none}
+.btn.ghost{background:var(--surface-2); color:var(--fg); box-shadow:none; border:1px solid var(--line)}
+.btn.sm{padding:6px 12px; font-size:.82rem; border-radius:10px}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* ===== slides ===== */
+.deck{display:flex; flex-direction:column; gap:14px}
+.slide-stage{
+  background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
+  padding:clamp(32px,6vw,56px) clamp(20px,5vw,48px); min-height:420px; display:flex; flex-direction:column; justify-content:center;
+  transform-style:preserve-3d;
+}
+#slideContent{display:flex; flex-direction:column; gap:16px; width:100%}
+.slide-stage h2{font-size:clamp(1.6rem,4.2vw,2.6rem); margin:0}
+.slide-eyebrow{font-weight:800; color:var(--accent); letter-spacing:.08em; text-transform:uppercase; font-size:.85rem}
+.slide-controls{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
+.dot{width:9px; height:9px; border-radius:50%; background:var(--line); border:none; padding:0}
+.dot.active{background:var(--accent); width:22px; border-radius:6px}
+.word-grid{display:flex; flex-wrap:wrap; gap:8px}
+.word-pill{
+  border-radius:999px; padding:8px 14px; font-weight:700; font-size:.88rem; border:1px solid var(--line);
+  background:var(--surface-2);
+}
+.word-pill.art{background:var(--good-bg); color:var(--good); border-color:transparent}
+.word-pill.notart{background:var(--bad-bg); color:var(--bad); border-color:transparent}
+.scheme-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.scheme-box{border-radius:14px; padding:12px 10px; text-align:center; font-weight:700}
+.scheme-box small{display:block; font-weight:800; opacity:.75; margin-bottom:4px; text-transform:uppercase; font-size:.68rem; letter-spacing:.04em}
+.scheme-a{background:var(--grp-a); color:var(--grp-a-ink)}
+.scheme-b{background:var(--grp-b); color:var(--grp-b-ink)}
+.scheme-c{background:var(--grp-c); color:var(--grp-c-ink)}
+.flip-grid{display:grid; gap:10px}
+.flip-card{
+  border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:var(--surface-2);
+  display:flex; justify-content:space-between; align-items:center; gap:10px; cursor:pointer; text-align:left;
+}
+.flip-card .result{font-weight:800; font-size:.85rem; display:none; align-items:center; gap:5px}
+.flip-card.shown .result{display:inline-flex}
+.flip-card.shown.true{background:var(--good-bg); color:var(--good)}
+.flip-card.shown.false{background:var(--bad-bg); color:var(--bad)}
+.verb-table{width:100%; border-collapse:collapse; margin-top:4px}
+.verb-table th,.verb-table td{border:1px solid var(--line); padding:8px 10px; text-align:left; font-weight:700}
+.verb-table th{background:var(--surface-2); font-size:.82rem; text-transform:uppercase; letter-spacing:.03em; color:var(--fg-muted)}
+.goal-list{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; font-weight:600}
+.goal-list li{display:flex; align-items:flex-start; gap:10px}
+.goal-list li::before{content:""; width:8px; height:8px; margin-top:.55em; border-radius:50%; background:var(--accent); flex:0 0 auto}
+.num-badge{
+  font-family:'Fredoka',sans-serif; font-weight:700; background:var(--accent); color:var(--accent-ink);
+  width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:.8rem;
+}
+.intro-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:6px}
+.intro-card{border-radius:14px; padding:16px 14px; text-align:center; font-weight:700; border:1px solid var(--line)}
+.intro-card svg{display:block; margin:0 auto 8px}
+.hero-row{display:flex; align-items:center; gap:22px; flex-wrap:wrap}
+.hero-row .mascot-wrap{flex:0 0 auto}
+.slide-illo{display:flex; justify-content:center; margin:2px 0 4px}
+.slide-illo svg{max-width:100%; height:auto; color:var(--accent)}
+.icon-strip{display:flex; gap:10px; flex-wrap:wrap; margin:4px 0 2px}
+.icon-strip .is-item{display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:7px 13px 7px 9px; font-weight:700; font-size:.82rem}
+.icon-strip .is-item svg{color:var(--accent)}
+.scheme-box svg{margin-bottom:4px; display:block; margin-left:auto; margin-right:auto}
+
+/* ===== themed (colourful, PowerPoint-style) slides ===== */
+.slide-stage.themed{transition:background .2s}
+.slide-stage.themed .slide-eyebrow,
+.slide-stage.themed .muted,
+.slide-stage.themed .lede{color:inherit; opacity:.82}
+.slide-stage.themed .goal-list li::before{background:currentColor}
+.slide-stage.themed .mascot,
+.slide-stage.themed .slide-illo svg{color:inherit}
+.slide-stage.themed .icon-strip .is-item{color:var(--fg)}
+.slide-stage.themed .flip-card{color:var(--fg)}
+.slide-stage.themed table.verb-table{background:rgba(255,255,255,.16); border-radius:14px; overflow:hidden}
+.slide-stage.themed table.verb-table td{color:var(--fg)}
+
+/* ===== slide fullscreen presentation mode ===== */
+.slide-stage{position:relative}
+.fs-btn{
+  position:absolute; top:16px; right:16px; z-index:3;
+  width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:var(--accent); border:2px solid var(--accent-ink); color:var(--accent-ink);
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.55);
+}
+.fs-btn svg{width:26px; height:26px; stroke-width:2.1}
+.fs-btn:hover{filter:brightness(1.08)}
+.slide-stage:fullscreen{
+  width:100vw; height:100vh; max-width:none; border-radius:0; padding:5vw 7vw;
+  background:var(--bg);
+}
+.slide-stage:fullscreen h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.slide-stage:fullscreen .slide-eyebrow{font-size:1.1rem}
+.slide-stage:fullscreen p,.slide-stage:fullscreen li,.slide-stage:fullscreen td,.slide-stage:fullscreen th,.slide-stage:fullscreen .word-pill,.slide-stage:fullscreen .is-item,.slide-stage:fullscreen .flip-card{font-size:1.25rem}
+.slide-stage:fullscreen .mascot-wrap svg{width:140px; height:auto}
+.slide-stage:fullscreen .fs-btn{top:28px; right:28px; width:60px; height:60px}
+.slide-stage:fullscreen .fs-btn svg{width:30px; height:30px}
+
+/* ===== image-based slide deck (rendered from the source presentation) ===== */
+.slide-stage.img-mode{padding:14px}
+.slide-img{width:100%; line-height:0}
+.slide-img img{width:100%; height:auto; border-radius:10px; display:block; box-shadow:0 10px 30px -16px rgba(0,0,0,.45)}
+.slide-stage.img-mode:fullscreen{padding:2.4vw}
+.slide-stage.img-mode:fullscreen #slideContent{height:100%}
+.slide-stage.img-mode:fullscreen .slide-img{height:100%; display:flex; align-items:center; justify-content:center}
+.slide-stage.img-mode:fullscreen .slide-img img{width:auto; height:100%; max-width:100%; object-fit:contain; border-radius:14px}
+
+/* ===== AI generator tab ===== */
+.ai-badge{display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:.8rem; letter-spacing:.02em; padding:6px 13px; border-radius:999px}
+.ai-badge.fact{background:var(--good-bg); color:var(--good)}
+.ai-badge.think{background:var(--warn-bg); color:var(--warn)}
+#aiCard{font-size:1.08rem; font-weight:700}
+#aiCard .ai-text{margin-top:12px; line-height:1.5}
+
+/* ===== team setup / group game ===== */
+.team-setup{display:flex; flex-direction:column; gap:14px}
+.team-count-row{display:flex; gap:8px}
+.team-count-row button{min-width:46px}
+.team-count-row button.active{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+.team-inputs{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.team-inputs input{
+  border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-weight:700; background:var(--surface);
+  color:var(--fg); width:100%;
+}
+.scoreboard{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.score-chip{
+  background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:8px 14px; min-width:110px;
+  text-align:center;
+}
+.score-chip.lead{background:var(--accent); color:var(--accent-ink)}
+.score-chip .nm{font-weight:800; font-size:.82rem; display:block}
+.score-chip .sc{font-family:'Fredoka',sans-serif; font-size:1.4rem; font-variant-numeric:tabular-nums}
+.q-card{background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px}
+.q-progress{font-size:.8rem; color:var(--fg-muted); font-weight:700; margin-bottom:8px}
+.opt-list{display:grid; gap:8px; margin-top:10px}
+.opt{
+  border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--surface); font-weight:700;
+  text-align:left;
+}
+.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good)}
+.explain{margin-top:10px; font-size:.9rem; color:var(--fg-muted); background:var(--surface); border-radius:10px; padding:10px 12px; display:none}
+.explain.show{display:block}
+.tf-btns{display:flex; gap:10px; margin-top:12px}
+.award-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.award-row button.pointBtn{background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-weight:700}
+
+/* ===== pair games ===== */
+.subtab-row{display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap}
+.subtab-row button{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:8px 16px; font-weight:700; font-size:.85rem}
+.subtab-row button.active{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+.memory-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:10px; perspective:700px}
+.mcard{
+  aspect-ratio:1.2; border-radius:12px; border:2px solid var(--line); background:var(--surface-2);
+  display:flex; align-items:center; justify-content:center; font-weight:800; text-align:center; font-size:.85rem; padding:6px;
+}
+.mcard.flip{background:var(--surface); border-color:var(--accent)}
+.mcard.matched{background:var(--good-bg); border-color:var(--good); color:var(--good)}
+.sentence-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.sentence-col h3{font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; margin:0 0 8px; text-align:center}
+.sentence-col .chips{display:flex; flex-direction:column; gap:6px}
+.chip-btn{border-radius:10px; padding:9px 8px; font-weight:700; font-size:.85rem; border:2px solid transparent; text-align:center}
+.chip-btn.sel{border-color:var(--fg)}
+.sentence-preview{
+  margin-top:16px; text-align:center; font-family:'Fredoka',sans-serif; font-size:1.2rem; min-height:1.6em;
+  background:var(--surface-2); border-radius:12px; padding:14px; border:1px dashed var(--line);
+}
+.feedback{margin-top:10px; font-weight:700; text-align:center}
+.feedback.ok{color:var(--good)}
+.feedback.no{color:var(--bad)}
+.creative-prompt{background:var(--surface-2); border-radius:14px; padding:18px; text-align:center}
+.creative-prompt p{font-family:'Fredoka',sans-serif; font-size:1.15rem; margin:0 0 10px}
+.hint-row{display:flex; gap:6px; justify-content:center; flex-wrap:wrap}
+
+/* ===== order widget (solo + homework) ===== */
+.order-list{display:flex; flex-direction:column; gap:8px}
+.order-item{
+  display:flex; align-items:center; gap:10px; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:12px; padding:10px 12px;
+}
+.order-item .txt{flex:1; min-width:0; font-weight:600; font-size:.92rem}
+.order-item .arrows{display:flex; flex-direction:column; gap:3px}
+.order-item .arrows button{border:1px solid var(--line); background:var(--surface); border-radius:6px; width:26px; height:22px; display:flex; align-items:center; justify-content:center}
+.order-item .arrows svg{width:12px; height:12px}
+.order-item.ok{border-color:var(--good)}
+.order-item.ok .num-badge{background:var(--good)}
+.order-item.bad{border-color:var(--bad)}
+.order-item.bad .num-badge{background:var(--bad)}
+
+/* ===== individual quiz ===== */
+.result-screen{text-align:center; padding:20px}
+.result-screen .big{font-family:'Fredoka',sans-serif; font-size:2.6rem; color:var(--accent)}
+.result-screen .ico-xl{color:var(--accent-2); margin-bottom:6px}
+
+/* ===== reflection ===== */
+.mood-row{display:flex; gap:12px; flex-wrap:wrap}
+.mood-btn{flex:1; min-width:140px; border-radius:16px; border:1px solid var(--line); padding:16px; text-align:center; background:var(--surface-2)}
+.mood-dot{width:30px; height:30px; border-radius:50%; margin:0 auto 8px}
+.mood-btn .lbl{font-weight:700; font-size:.85rem; display:block}
+.mood-bar-row{display:flex; align-items:center; gap:10px; margin-top:6px}
+.mood-bar-track{flex:1; height:10px; border-radius:6px; background:var(--surface-3); overflow:hidden}
+.mood-bar-fill{height:100%}
+.mood-legend-dot{width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px}
+textarea.reflect-box{
+  width:100%; border:1px solid var(--line); border-radius:12px; padding:12px; min-height:90px; resize:vertical;
+  background:var(--surface); color:var(--fg);
+}
+.save-hint{font-size:.78rem; color:var(--accent); font-weight:700; height:1.2em}
+.stars{display:flex; gap:4px}
+.stars button{background:none; border:none; padding:2px; color:var(--line)}
+.stars button.on{color:#E8AC2E}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media (max-width:720px){
+  .grid2,.scheme-row,.sentence-cols,.intro-cards{grid-template-columns:1fr}
+  .top-inner h1{font-size:1.1rem}
+}
+.visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+</style>
+
+<header class="top">
+  <div class="hatch"></div>
+  <div class="wrap top-inner">
+    <div class="brand">
+      <svg class="mascot" width="40" height="34" viewBox="0 0 120 100" aria-hidden="true">
+        <line x1="60" y1="2" x2="60" y2="20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/>
+        <circle cx="60" cy="22" r="2.6" fill="currentColor"/>
+        <ellipse cx="58" cy="56" rx="27" ry="18" fill="currentColor" opacity=".16"/>
+        <ellipse cx="58" cy="56" rx="27" ry="18" fill="none" stroke="currentColor" stroke-width="3.5"/>
+        <circle cx="85" cy="39" r="13" fill="currentColor" opacity=".16"/>
+        <circle cx="85" cy="39" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/>
+        <path d="M89 28 Q95 19 91 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M82 28 Q84 18 79 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="40" y1="71" x2="36" y2="92" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="50" y1="73" x2="48" y2="94" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="64" y1="73" x2="66" y2="94" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="74" y1="71" x2="78" y2="92" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M32 51 Q22 49 24 41" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Виды искусства. Ортеке</h1>
+        <p class="tagline">Народная игрушка, которая танцует под музыку</p>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs wrap" id="tabNav">
+    <button data-tab="slides"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 0v13c-3-1.3-6-1.3-9 0v-13Z"/><path d="M21 5.5c-3-1.3-6-1.3-9 0v13c3-1.3 6-1.3 9 0v-13Z"/></svg>Вспоминаем</button>
+    <button data-tab="group"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.4"/><path d="M3.5 20c0-3.3 2.3-5.5 5-5.5s5 2.2 5 5.5"/><path d="M13.6 20c.2-2.4 1.6-4 3.9-4 2.2 0 3.8 1.6 4 4"/></svg>Команды</button>
+    <button data-tab="pair"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.2"/><circle cx="15.5" cy="12" r="6.2"/></svg>Пары</button>
+    <button data-tab="solo"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16.4 9"/></svg>Моя работа</button>
+    <button data-tab="reflect"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8 15c1.2 1.3 2.5 2 4 2s2.8-.7 4-2"/></svg>Настроение</button>
+    <button data-tab="homework"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>Домашнее задание</button>
+    <button data-tab="ai"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z"/><path d="M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7L19 14Z"/></svg>Генератор ИИ</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== PRESENTATION ===================== -->
+  <section class="tab" id="tab-slides">
+    <div class="deck">
+      <div class="slide-stage img-mode" id="slideStage">
+        <button class="fs-btn" id="slideFsBtn" aria-label="Во весь экран" title="Во весь экран"></button>
+        <div id="slideContent"></div>
+      </div>
+      <div class="slide-controls">
+        <button class="btn ghost" id="slidePrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Назад</button>
+        <div class="dots" id="slideDots"></div>
+        <button class="btn" id="slideNext">Дальше<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GROUP ===================== -->
+  <section class="tab" id="tab-group">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.4"/><path d="M3.5 20c0-3.3 2.3-5.5 5-5.5s5 2.2 5 5.5"/><path d="M13.6 20c.2-2.4 1.6-4 3.9-4 2.2 0 3.8 1.6 4 4"/></svg></span>
+        <h2>Командный эрудит «Ортеке»</h2>
+      </div>
+      <p class="lede">Делим класс на команды и повторяем весь раздел: виды искусства, историю Ортеке и правило «что делает? — что делают?».</p>
+
+      <div id="groupSetup" class="team-setup">
+        <div>
+          <div class="muted" style="font-weight:700; margin-bottom:6px">Сколько команд играет?</div>
+          <div class="team-count-row" id="teamCountRow"></div>
+        </div>
+        <div class="team-inputs" id="teamInputs"></div>
+        <div><button class="btn" id="startGroupBtn">Начать игру<svg class="ico" viewBox="0 0 24 24"><path d="M8 5l10 7-10 7V5Z"/></svg></button></div>
+      </div>
+
+      <div id="groupGame" style="display:none">
+        <div class="scoreboard" id="scoreboard"></div>
+        <div class="q-card" id="qCard"></div>
+        <div class="row">
+          <button class="btn ghost sm" id="groupRestart"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg>Новая игра</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAIR ===================== -->
+  <section class="tab" id="tab-pair">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.2"/><circle cx="15.5" cy="12" r="6.2"/></svg></span>
+        <h2>Играем в парах</h2>
+      </div>
+      <p class="lede">Работайте вдвоём: один объясняет, другой проверяет — а потом меняетесь.</p>
+      <div class="subtab-row" id="pairTabs">
+        <button data-p="match"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Пары глаголов</button>
+        <button data-p="sentence"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Собери предложение</button>
+        <button data-p="creative"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.5 6.5 0 0 1-8.5 6.5c-1 0-2-.15-2.9-.43L4 19l1.3-3.9A6.4 6.4 0 0 1 4 11.5 8.5 6.5 0 0 1 12.5 5 8.5 6.5 0 0 1 21 11.5Z"/></svg>Опиши танец</button>
+      </div>
+      <div id="pairStage"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SOLO ===================== -->
+  <section class="tab" id="tab-solo">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16.4 9"/></svg></span>
+        <h2>Моя работа</h2>
+      </div>
+      <p class="lede">Проверь, что ты запомнил(-а) — без подсказок.</p>
+      <div class="subtab-row" id="soloTabs">
+        <button data-s="tf"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16.4 9"/></svg>Верно или неверно</button>
+        <button data-s="order"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Расставь план</button>
+      </div>
+      <div id="soloStage"></div>
+    </div>
+  </section>
+
+  <!-- ===================== REFLECT ===================== -->
+  <section class="tab" id="tab-reflect">
+    <div class="grid2">
+      <div class="card">
+        <div class="section-head">
+          <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8 15c1.2 1.3 2.5 2 4 2s2.8-.7 4-2"/></svg></span>
+          <h2>Как прошёл урок?</h2>
+        </div>
+        <p class="lede">Нажми на свой огонёк.</p>
+        <div class="mood-row">
+          <button class="mood-btn" data-mood="green"><span class="mood-dot" style="background:var(--good)"></span><span class="lbl">Всё понятно</span></button>
+          <button class="mood-btn" data-mood="yellow"><span class="mood-dot" style="background:var(--warn)"></span><span class="lbl">Есть вопросы</span></button>
+          <button class="mood-btn" data-mood="red"><span class="mood-dot" style="background:var(--bad)"></span><span class="lbl">Нужна помощь</span></button>
+        </div>
+        <div id="moodBars" style="margin-top:16px; display:flex; flex-direction:column; gap:10px"></div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="moodReset">Сбросить счётчик</button></div>
+      </div>
+      <div class="card">
+        <div class="section-head">
+          <span class="icon-circle"><svg class="ico-lg ico-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"/></svg></span>
+          <h2>Оцени урок</h2>
+        </div>
+        <div class="stars" id="starRow"></div>
+        <div class="section-head" style="margin-top:18px"><h2 style="font-size:1.05rem">Я узнал(-а)…</h2></div>
+        <textarea class="reflect-box" id="rKnew" placeholder="Сегодня я узнал(-а), что…"></textarea>
+        <div class="save-hint" id="saveKnew"></div>
+        <div class="section-head" style="margin-top:14px"><h2 style="font-size:1.05rem">Я научился(-ась)…</h2></div>
+        <textarea class="reflect-box" id="rLearned" placeholder="Я научился(-ась)…"></textarea>
+        <div class="save-hint" id="saveLearned"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOMEWORK ===================== -->
+  <section class="tab" id="tab-homework">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+        <h2>Домашнее задание · упражнение 8, стр. 61</h2>
+      </div>
+      <p class="lede"><strong>Рассмотри картинку в учебнике.</strong> На картинке — детали будущего Ортеке: сначала контуры на картоне, потом вырезанные фигурки с дырочками, потом фигурки на ниточках, а в конце — готовый козлик. Прочитай план работы и расставь пункты по порядку стрелками ниже.</p>
+      <div id="hwOrder"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="hwCheck">Проверить порядок</button>
+        <button class="btn ghost sm" id="hwReveal">Показать правильный ответ</button>
+      </div>
+      <div class="explain" id="hwExplain" style="margin-top:14px"></div>
+      <div class="card" style="margin-top:18px; background:var(--surface-2)">
+        <strong>Что сделать дома:</strong>
+        <ol style="margin:8px 0 0; padding-left:1.2em; font-weight:600">
+          <li>Запиши в тетради порядок пунктов плана (например: в, б, а).</li>
+          <li>Повтори правило: один предмет — <em>что делает?</em>, несколько предметов — <em>что делают?</em></li>
+          <li>Будь готов объяснить вслух, почему план идёт именно в таком порядке.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AI GENERATOR ===================== -->
+  <section class="tab" id="tab-ai">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z"/><path d="M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7L19 14Z"/></svg></span>
+        <h2>Генератор ИИ</h2>
+      </div>
+      <p class="lede">Карточки ниже придумал искусственный интеллект специально для темы «Ортеке»: интересные факты и вопросы для обсуждения вслух.</p>
+      <div class="q-card" id="aiCard"></div>
+      <div class="row">
+        <button class="btn" id="aiNextBtn">Новая карточка<svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+const hasGsap = typeof window.gsap !== "undefined";
+const hasConfetti = typeof window.confetti === "function";
+
+/* ---------- safe localStorage ---------- */
+function lsGet(k,def){ try{ const v=localStorage.getItem(k); return v===null?def:JSON.parse(v); }catch(e){ return def; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+/* ---------- shared motion helpers (GSAP + canvas-confetti) ---------- */
+function fireConfetti(opts){
+  if(!hasConfetti) return;
+  confetti(Object.assign({
+    particleCount:90, spread:68, startVelocity:38, gravity:.9, ticks:160,
+    origin:{y:.65}, colors:[cssVar("--accent"), cssVar("--accent-2"), cssVar("--good")]
+  }, opts||{}));
+}
+function pop(el, scale){
+  if(!hasGsap || !el) return;
+  gsap.fromTo(el, {scale:1}, {scale:scale||1.12, duration:.16, yoyo:true, repeat:1, ease:"power1.inOut", clearProps:"transform"});
+}
+function bounceIn(els, opts){
+  if(!hasGsap || !els || !els.length) return;
+  gsap.fromTo(els, {y:-10, opacity:0}, Object.assign({y:0, opacity:1, duration:.4, stagger:.05, ease:"back.out(2.2)", clearProps:"transform"}, opts||{}));
+}
+
+/* tactile press feedback for every interactive control */
+let pressedEl = null;
+const PRESS_SEL = ".btn, .mood-btn, nav.tabs button, .subtab-row button, .mcard, .team-count-row button, .dot, .order-item .arrows button, .chip-btn, .flip-card";
+document.addEventListener("pointerdown", e=>{
+  const el = e.target.closest(PRESS_SEL);
+  if(!el || !hasGsap) return;
+  pressedEl = el;
+  gsap.to(el, {scale:.95, duration:.08, ease:"power1.out"});
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>{
+  document.addEventListener(ev, ()=>{
+    if(pressedEl && hasGsap){ gsap.to(pressedEl, {scale:1, duration:.3, ease:"back.out(3)", clearProps:"transform"}); }
+    pressedEl = null;
+  }, true);
+});
+
+/* ================= DATA ================= */
+
+const ART_WORDS = [
+  {w:"Изобразительное искусство", art:true},
+  {w:"Архитектура", art:true},
+  {w:"Путешествие", art:false},
+  {w:"Декоративно-прикладное искусство", art:true},
+  {w:"Спорт", art:false},
+  {w:"Музыка", art:true},
+  {w:"Литература", art:true},
+  {w:"Театр", art:true},
+  {w:"Кино", art:true},
+  {w:"Математика", art:false}
+];
+
+const VERB_PAIRS = [
+  {s:"дёргает", p:"дёргают"},
+  {s:"танцует", p:"танцуют"},
+  {s:"играет", p:"играют"},
+  {s:"прыгает", p:"прыгают"},
+  {s:"делает", p:"делают"}
+];
+
+const TF_BOOK = [
+  {statement:"Ортеке – это современное казахское искусство для детей.", isTrue:false, explanation:"В тексте сказано «древнее», а не современное."},
+  {statement:"Ортеке – это игрушка на ниточках.", isTrue:true, explanation:"Да, Ортеке — деревянная игрушка на ниточках."},
+  {statement:"Деревянный тигр прыгает, танцует и делает повороты.", isTrue:false, explanation:"Прыгает и танцует козлик, а не тигр."},
+  {statement:"Чем медленнее музыка, тем быстрее танцует козлик.", isTrue:false, explanation:"Наоборот: чем быстрее музыка, тем быстрее танцует козлик."}
+];
+
+const TF_AI = [
+  {statement:"«Ортеке» – это древнее казахское искусство для детей.", isTrue:true, explanation:"В тексте сказано, что «Ортеке» — это древнее казахское искусство для детей."},
+  {statement:"Игрушка «Ортеке» сделана из дерева.", isTrue:true, explanation:"Текст описывает «Ортеке» как деревянную игрушку на ниточках."},
+  {statement:"Музыкант, который играет для «Ортеке», использует домбру.", isTrue:true, explanation:"В тексте говорится, что музыкант играет на домбре."},
+  {statement:"Чем быстрее музыка, тем быстрее танцует козлик Ортеке.", isTrue:true, explanation:"Скорость танца козлика зависит от скорости музыки."},
+  {statement:"Театр кукол — это один из видов искусства.", isTrue:true, explanation:"Театр кукол, как и «Ортеке», является видом искусства."},
+  {statement:"Игрушка «Ортеке» сделана из пластилина.", isTrue:false, explanation:"Игрушка «Ортеке» сделана из дерева, а не из пластилина."},
+  {statement:"Козлик «Ортеке» двигается сам по себе, без помощи человека.", isTrue:false, explanation:"Игрушка двигается от движений рук музыканта, к которым привязана нить."},
+  {statement:"Нить от игрушки «Ортеке» привязана к ноге музыканта.", isTrue:false, explanation:"Нить привязана к пальцу музыканта, а не к ноге."},
+  {statement:"Международный фестиваль театров кукол «Ортеке» проводится в Китае.", isTrue:false, explanation:"Фестиваль «Ортеке» проводится в Казахстане."},
+  {statement:"Математика — это вид искусства.", isTrue:false, explanation:"Математика — это наука, а не вид искусства."}
+];
+
+const QUIZ_AI = [
+  {question:"Что такое Ортеке?", options:["Вкусное блюдо","Древнее казахское искусство","Новый вид спорта","Интересная книга"], correctIndex:1, explanation:"Ортеке – это древнее казахское искусство для детей."},
+  {question:"Из чего сделана игрушка Ортеке?", options:["Из металла","Из ткани","Из дерева","Из бумаги"], correctIndex:2, explanation:"Это деревянная игрушка на ниточках."},
+  {question:"Кто играет на домбре во время представления Ортеке?", options:["Танцор","Художник","Музыкант","Зритель"], correctIndex:2, explanation:"Музыкант играет на домбре, а к его пальцу привязана нить от игрушки."},
+  {question:"Какой инструмент используется для Ортеке?", options:["Пианино","Гитара","Барабан","Домбра"], correctIndex:3, explanation:"Музыкант играет на домбре, чтобы козлик танцевал."},
+  {question:"Что делает козлик Ортеке, когда играет музыка?", options:["Спит","Читает книгу","Танцует и прыгает","Ест траву"], correctIndex:2, explanation:"От движения рук козлик танцует, прыгает и делает повороты."},
+  {question:"Где проводится международный фестиваль театров кукол «Ортеке»?", options:["В России","В Казахстане","В Америке","В Китае"], correctIndex:1, explanation:"В Казахстане проводится международный фестиваль театров кукол «Ортеке»."},
+  {question:"Что из перечисленного является видом искусства?", options:["Математика","Спорт","Музыка","Путешествие"], correctIndex:2, explanation:"Музыка – это один из видов искусства."},
+  {question:"Что из перечисленного НЕ является видом искусства?", options:["Театр","Кино","Спорт","Литература"], correctIndex:2, explanation:"Спорт – это физическая активность, а не искусство."},
+  {question:"Какой вид искусства создаёт красивые дома и здания?", options:["Музыка","Архитектура","Живопись","Танец"], correctIndex:1, explanation:"Архитектура – это искусство проектирования и строительства зданий."},
+  {question:"Фестиваль «Ортеке» – это фестиваль каких театров?", options:["Оперных","Драматических","Кукольных","Музыкальных"], correctIndex:2, explanation:"Это международный фестиваль театров кукол «Ортеке»."},
+  {question:"Выбери правильное слово: Козлик весело _______.", options:["прыгаешь","прыгают","прыгает","прыгаем"], correctIndex:2, explanation:"К слову «козлик» (он) подходит глагол «прыгает»."},
+  {question:"Выбери правильное слово: Музыкант и козлик вместе _______.", options:["выступает","выступают","выступаешь","выступаем"], correctIndex:1, explanation:"К словам «музыкант и козлик» (они) подходит глагол «выступают»."}
+];
+
+const CREATIVE = [
+  {prompt:"Опиши, как Ортеке начинает свой танец.", hints:["быстро","легко","весело","под музыку кюя"]},
+  {prompt:"Расскажи, какие движения делает Ортеке, когда танцует очень изящно.", hints:["красиво","ловко","легко","на ниточках"]},
+  {prompt:"Что будет, если Ортеке танцует очень медленный танец?", hints:["медленно","грустно","легко","на ниточках"]},
+  {prompt:"Представь, что Ортеке танцует под очень весёлую мелодию. Как он движется?", hints:["весело","быстро","звонко","ловко"]},
+  {prompt:"Опиши, что чувствует Ортеке, когда танцует особенно красиво.", hints:["красиво","легко","весело","под музыку кюя"]},
+  {prompt:"Расскажи, как Ортеке двигается, если музыка становится очень быстрой.", hints:["быстро","ловко","звонко","на ниточках"]},
+  {prompt:"Представь, что Ортеке танцует грустный танец. Какие у него движения?", hints:["грустно","медленно","легко","на ниточках"]},
+  {prompt:"Как Ортеке показывает, что он настоящий танцор?", hints:["ловко","красиво","быстро","звонко"]}
+];
+
+const PLAN_STEPS = [
+  {key:"v", text:"Расположить детали на листе картона. Обвести простым карандашом.", correct:0, why:"Сначала нужно обвести все детали на картоне карандашом — это первый шаг."},
+  {key:"b", text:"Вырезать нарисованные на картоне детали. Сделать в них отверстия.", correct:1, why:"Потом детали вырезают и делают отверстия для ниток."},
+  {key:"a", text:"Скрепить ниткой детали фигурки. К спине ортеке прикрепить самую длинную нить.", correct:2, why:"В конце детали соединяют нитками, и фигурка готова к танцу."}
+];
+
+const AI_CARDS = [
+  {type:"fact", text:"Слово «Ортеке» переводится как «танцующий козлик». Это очень старинное казахское искусство, которое придумали специально для детей."},
+  {type:"think", text:"Что делает козлик Ортеке, когда танцует под музыку домбры? Какие слова-действия (глаголы) мы можем использовать, чтобы рассказать об этом?"},
+  {type:"fact", text:"Домбра — это не просто музыкальный инструмент, а символ Казахстана. Она умеет играть быстрые и очень красивые мелодии."},
+  {type:"think", text:"Какое настроение у музыканта, который играет на домбре для Ортеке? Что он чувствует, когда козлик оживает в его руках?"},
+  {type:"fact", text:"Кукольный театр — это удивительный мир, где самые обычные игрушки оживают. За их движениями прячутся актёры, которые рассказывают истории."},
+  {type:"think", text:"Какие ещё виды искусства, кроме кукольного театра и музыки, ты знаешь? Что люди обычно «делают» в этих видах искусства?"},
+  {type:"fact", text:"В Казахстане очень много разных народных искусств: красивые песни, зажигательные танцы, узоры на коврах и, конечно, Ортеке."},
+  {type:"think", text:"Как ты думаешь, почему Ортеке всегда показывают под живую музыку домбры? Что произошло бы, если музыки не было?"},
+  {type:"fact", text:"Движения козлика Ортеке очень похожи на настоящий танец: он умеет прыгать, кружиться и даже делать сложные повороты!"},
+  {type:"think", text:"Представь, что ты сам делаешь Ортеке. Какой бы материал ты выбрал, и что бы твоя игрушка «делала», когда танцует?"},
+  {type:"fact", text:"Музыка и танец всегда идут рука об руку: если мелодия быстрая и весёлая, движения козлика Ортеке будут такими же энергичными."},
+  {type:"think", text:"Что делает Ортеке особенным? Чем он отличается от других игрушек, которые просто лежат на полке?"},
+  {type:"fact", text:"По всему миру проходят разные фестивали кукольных театров. Один из таких — международный фестиваль «Ортеке» — проходит в Казахстане."},
+  {type:"think", text:"Как ты думаешь, какие ещё животные, кроме козлика, могли бы танцевать под музыку домбры? Что бы они «делали»?"},
+  {type:"fact", text:"Искусство — это когда люди создают что-то красивое, чтобы показать свои чувства или рассказать историю: рисунок, песня, танец или кукольное представление."},
+  {type:"think", text:"Какую роль играют ниточки в представлении Ортеке? Что бы «делал» козлик, если бы ниточек не было?"}
+];
+
+const SENT_COL1 = ["Музыкант","Козлик"];
+const SENT_COL2 = ["(без слова)","Деревянный","Известный"];
+const SENT_COL3 = ["Играет","Танцует","Прыгает"];
+const SENT_RULES = {
+  "Музыкант":{adj:["(без слова)","Известный"], verbs:["Играет"]},
+  "Козлик":{adj:["(без слова)","Деревянный"], verbs:["Танцует","Прыгает"]}
+};
+
+const ICO_CHECK = `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16.4 9"/></svg>`;
+const ICO_CROSS = `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`;
+const ICO_TROPHY = `<svg class="ico-xl" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 3"/><path d="M17 5h3a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M8 20h8"/><path d="M9 20c0-2 1.2-3 3-3s3 1 3 3"/></svg>`;
+const ICO_SHUFFLE = `<svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg>`;
+
+/* ================= TABS ================= */
+const TABS = ["slides","group","pair","solo","reflect","homework","ai"];
+function setTab(name){
+  if(TABS.indexOf(name)<0) name = "slides";
+  TABS.forEach(t=>{
+    document.getElementById("tab-"+t).classList.toggle("active", t===name);
+  });
+  document.querySelectorAll("#tabNav button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab===name);
+  });
+  try{ history.replaceState(null,"","#"+name); }catch(e){}
+}
+document.getElementById("tabNav").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-tab]");
+  if(b) setTab(b.dataset.tab);
+});
+window.addEventListener("hashchange", ()=> setTab(location.hash.slice(1)));
+
+/* ================= SLIDES ================= */
+const SLIDES = [
+`<div class="slide-img"><img src="slides/slide-01.png" alt="Слайд 1. Виды искусства. Ортеке — урок для 3 класса" loading="eager"></div>`,
+`<div class="slide-img"><img src="slides/slide-02.png" alt="Слайд 2. Что мы узнаем на уроке" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-03.png" alt="Слайд 3. Что такое искусство?" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-04.png" alt="Слайд 4. Виды искусства" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-05.png" alt="Слайд 5. Искусство казахского народа" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-06.png" alt="Слайд 6. Знакомьтесь: ортеке" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-07.png" alt="Слайд 7. Как устроено ортеке" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-08.png" alt="Слайд 8. Ортеке — это сразу несколько искусств" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-09.png" alt="Слайд 9. Интересно знать" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-10.png" alt="Слайд 10. Проверь себя" loading="lazy"></div>`
+];
+
+let slideIdx = 0;
+function fillSlideDynamicBits(){
+  const aw = document.getElementById("slideArtWords");
+  if(aw){
+    aw.innerHTML = ART_WORDS.map(w=>`<span class="word-pill ${w.art?"art":"notart"}">${esc(w.w)}</span>`).join("");
+  }
+  const fl = document.getElementById("slideFlip");
+  if(fl){
+    fl.innerHTML = TF_BOOK.map((t,i)=>`
+      <div class="flip-card" data-i="${i}">
+        <span>${esc(t.statement)}</span>
+        <span class="result">${t.isTrue?ICO_CHECK+" верно":ICO_CROSS+" неверно"}</span>
+      </div>`).join("");
+    fl.querySelectorAll(".flip-card").forEach(card=>{
+      card.addEventListener("click", ()=>{
+        const i = +card.dataset.i;
+        card.classList.add("shown", TF_BOOK[i].isTrue?"true":"false");
+        pop(card, 1.015);
+      });
+    });
+  }
+}
+const SLIDE_THEMES = [null, null, null, null, null, null, null, null, null, null];
+function renderSlide(dir){
+  const content = document.getElementById("slideContent");
+  const stage = document.getElementById("slideStage");
+  const apply = ()=>{
+    content.innerHTML = SLIDES[slideIdx];
+    fillSlideDynamicBits();
+    const theme = SLIDE_THEMES[slideIdx];
+    if(theme){
+      stage.classList.add("themed");
+      stage.style.background = theme.bg;
+      stage.style.color = theme.ink;
+    } else {
+      stage.classList.remove("themed");
+      stage.style.background = "";
+      stage.style.color = "";
+    }
+    const dotsEl = document.getElementById("slideDots");
+    dotsEl.innerHTML = SLIDES.map((_,i)=>`<button class="dot${i===slideIdx?" active":""}" data-i="${i}" aria-label="Слайд ${i+1}"></button>`).join("");
+    document.getElementById("slidePrev").disabled = slideIdx===0;
+    document.getElementById("slideNext").disabled = slideIdx===SLIDES.length-1;
+  };
+  if(!hasGsap || !dir){ apply(); return; }
+  gsap.to(content, {opacity:0, x: dir>0?-22:22, duration:.16, ease:"power1.in", onComplete:()=>{
+    apply();
+    gsap.fromTo(content, {opacity:0, x: dir>0?22:-22}, {opacity:1, x:0, duration:.3, ease:"power2.out", clearProps:"transform"});
+  }});
+}
+const slideStageEl = document.getElementById("slideStage");
+document.getElementById("slideFsBtn").addEventListener("click", ()=>{
+  if(!document.fullscreenElement){ slideStageEl.requestFullscreen?.().catch(()=>{}); }
+  else{ document.exitFullscreen?.(); }
+});
+const ICO_EXPAND = `<svg class="ico" viewBox="0 0 24 24"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>`;
+const ICO_SHRINK = `<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h5V4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M20 20h-5v-5"/></svg>`;
+document.addEventListener("fullscreenchange", ()=>{
+  const on = document.fullscreenElement === slideStageEl;
+  document.getElementById("slideFsBtn").innerHTML = on ? ICO_SHRINK : ICO_EXPAND;
+  document.getElementById("slideFsBtn").title = on ? "Выйти из полноэкранного режима" : "Во весь экран";
+});
+document.getElementById("slideFsBtn").innerHTML = ICO_EXPAND;
+document.getElementById("slidePrev").addEventListener("click", ()=>{ if(slideIdx>0){ slideIdx--; renderSlide(-1); }});
+document.getElementById("slideNext").addEventListener("click", ()=>{ if(slideIdx<SLIDES.length-1){ slideIdx++; renderSlide(1); }});
+document.getElementById("slideDots").addEventListener("click", e=>{
+  const b = e.target.closest(".dot"); if(!b) return;
+  const target = +b.dataset.i;
+  const dir = target>slideIdx?1:-1;
+  slideIdx = target; renderSlide(dir);
+});
+document.addEventListener("keydown", e=>{
+  if(!document.getElementById("tab-slides").classList.contains("active")) return;
+  if(e.key==="ArrowRight") document.getElementById("slideNext").click();
+  if(e.key==="ArrowLeft") document.getElementById("slidePrev").click();
+});
+renderSlide(0);
+
+/* ================= GROUP GAME ================= */
+let teamCount = 2;
+const countRow = document.getElementById("teamCountRow");
+[2,3,4].forEach(n=>{
+  const b = document.createElement("button");
+  b.className = "btn ghost sm" + (n===teamCount?" active":"");
+  b.textContent = n + " команды";
+  b.addEventListener("click", ()=>{ teamCount=n; renderTeamInputs(); countRow.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); });
+  countRow.appendChild(b);
+});
+function renderTeamInputs(){
+  const box = document.getElementById("teamInputs");
+  box.innerHTML = "";
+  for(let i=0;i<teamCount;i++){
+    const inp = document.createElement("input");
+    inp.value = "Команда " + (i+1);
+    inp.id = "teamName"+i;
+    box.appendChild(inp);
+  }
+}
+renderTeamInputs();
+
+let group = null;
+function buildGroupPool(){
+  const quiz = QUIZ_AI.map(q=>({type:"quiz", ...q}));
+  const tf = TF_BOOK.map(t=>({type:"tf", ...t})).concat(TF_AI.map(t=>({type:"tf", ...t})));
+  return shuffle(quiz.concat(tf));
+}
+document.getElementById("startGroupBtn").addEventListener("click", ()=>{
+  const names = [];
+  for(let i=0;i<teamCount;i++){
+    const v = document.getElementById("teamName"+i).value.trim();
+    names.push(v || ("Команда "+(i+1)));
+  }
+  group = {teams:names, scores:names.map(()=>0), pool:buildGroupPool(), idx:0, revealed:false};
+  document.getElementById("groupSetup").style.display = "none";
+  document.getElementById("groupGame").style.display = "block";
+  renderScoreboard(); renderQuestion();
+});
+document.getElementById("groupRestart").addEventListener("click", ()=>{
+  group = null;
+  document.getElementById("groupSetup").style.display = "flex";
+  document.getElementById("groupGame").style.display = "none";
+});
+function renderScoreboard(bumpIdx){
+  const top = Math.max(...group.scores);
+  document.getElementById("scoreboard").innerHTML = group.teams.map((nm,i)=>`
+    <div class="score-chip${group.scores[i]===top && top>0 ? " lead":""}" data-i="${i}">
+      <span class="nm">${esc(nm)}</span><span class="sc">${group.scores[i]}</span>
+    </div>`).join("");
+  if(bumpIdx!=null){
+    const chip = document.querySelector(`.score-chip[data-i="${bumpIdx}"]`);
+    pop(chip, 1.12);
+  }
+}
+function renderQuestion(){
+  group.revealed = false;
+  const card = document.getElementById("qCard");
+  if(group.idx >= group.pool.length){
+    const top = Math.max(...group.scores);
+    const winners = group.teams.filter((_,i)=>group.scores[i]===top);
+    card.innerHTML = `<div class="result-screen">${ICO_TROPHY}<h2>Игра окончена</h2>
+      <p>Победител${winners.length>1?"и":"ь"}: <strong>${winners.map(esc).join(", ")}</strong></p></div>`;
+    fireConfetti();
+    bounceIn(card.querySelectorAll(".result-screen > *"));
+    return;
+  }
+  const q = group.pool[group.idx];
+  let body = "";
+  if(q.type==="quiz"){
+    body = `<div class="opt-list">${q.options.map((o,i)=>`<div class="opt" data-i="${i}">${esc(o)}</div>`).join("")}</div>`;
+  } else {
+    body = `<div class="tf-btns">
+      <button class="btn ghost" data-ans="true">${ICO_CHECK}Верно</button>
+      <button class="btn ghost" data-ans="false">${ICO_CROSS}Неверно</button>
+    </div>`;
+  }
+  card.innerHTML = `
+    <div class="q-progress">Вопрос ${group.idx+1} из ${group.pool.length}</div>
+    <div style="font-weight:800; font-size:1.1rem">${esc(q.type==="quiz" ? q.question : q.statement)}</div>
+    ${body}
+    <div class="explain" id="qExplain">${esc(q.explanation)}</div>
+    <div class="award-row" id="awardRow" style="display:none">
+      ${group.teams.map((nm,i)=>`<button class="pointBtn" data-team="${i}">+1 ${esc(nm)}</button>`).join("")}
+      <button class="btn sm" id="nextQBtn" style="margin-left:auto">Следующий вопрос<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>`;
+  bounceIn([card.firstElementChild, card.children[1]]);
+
+  function reveal(){
+    if(group.revealed) return;
+    group.revealed = true;
+    if(q.type==="quiz"){
+      card.querySelectorAll(".opt").forEach(o=>{ if(+o.dataset.i===q.correctIndex){ o.classList.add("correct"); pop(o,1.04); } });
+    } else {
+      card.querySelectorAll("[data-ans]").forEach(b=>{
+        if((b.dataset.ans==="true")===q.isTrue){ b.style.outline = "2px solid var(--good)"; pop(b,1.05); }
+      });
+    }
+    document.getElementById("qExplain").classList.add("show");
+    document.getElementById("awardRow").style.display = "flex";
+  }
+  if(q.type==="quiz"){
+    card.querySelectorAll(".opt").forEach(o=> o.addEventListener("click", reveal));
+  } else {
+    card.querySelectorAll("[data-ans]").forEach(b=> b.addEventListener("click", reveal));
+  }
+  card.querySelectorAll("[data-team]").forEach(b=>{
+    b.addEventListener("click", ()=>{ const i=+b.dataset.team; group.scores[i]++; renderScoreboard(i); });
+  });
+  const nextBtn = card.querySelector("#nextQBtn");
+  if(nextBtn) nextBtn.addEventListener("click", ()=>{ group.idx++; renderQuestion(); });
+}
+
+/* ================= PAIR GAMES ================= */
+let pairMode = "match";
+document.getElementById("pairTabs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-p]"); if(!b) return;
+  pairMode = b.dataset.p;
+  document.querySelectorAll("#pairTabs button").forEach(x=>x.classList.toggle("active", x===b));
+  renderPair();
+});
+document.querySelector('#pairTabs button[data-p="match"]').classList.add("active");
+
+let matchState = null;
+function newMatch(){
+  const cards = [];
+  VERB_PAIRS.forEach((pair,gi)=>{
+    cards.push({text:pair.s, gi});
+    cards.push({text:pair.p, gi});
+  });
+  matchState = {cards: shuffle(cards), flipped: [], matched: [], moves:0, els:[]};
+}
+function renderMatch(){
+  const box = document.getElementById("pairStage");
+  box.innerHTML = `
+    <p class="lede">Найди пару: «что делает?» ↔ «что делают?». Ходы: <strong id="mMoves">0</strong></p>
+    <div class="memory-grid" id="mGrid"></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="mReset">${ICO_SHUFFLE}Перемешать заново</button></div>
+    <div class="feedback ok" id="mWin" style="display:none">Отлично! Все пары найдены.</div>`;
+  buildMatchGrid();
+  document.getElementById("mReset").addEventListener("click", ()=>{ newMatch(); buildMatchGrid(); });
+}
+function buildMatchGrid(){
+  const grid = document.getElementById("mGrid");
+  grid.innerHTML = "";
+  matchState.els = matchState.cards.map((c,i)=>{
+    const b = document.createElement("button");
+    b.className = "mcard";
+    b.textContent = "?";
+    b.addEventListener("click", ()=> onMatchClick(i));
+    grid.appendChild(b);
+    return b;
+  });
+  updateMatchMeta();
+}
+function updateMatchMeta(){
+  document.getElementById("mMoves").textContent = matchState.moves;
+  const done = matchState.matched.length===matchState.cards.length;
+  document.getElementById("mWin").style.display = done ? "block":"none";
+}
+function flipCardEl(el, toShown, text){
+  if(!hasGsap){ el.textContent = toShown ? text : "?"; return; }
+  gsap.to(el, {rotateY:90, duration:.12, ease:"power1.in", onComplete:()=>{
+    el.textContent = toShown ? text : "?";
+    gsap.fromTo(el, {rotateY:-90}, {rotateY:0, duration:.18, ease:"power1.out", clearProps:"transform"});
+  }});
+}
+function onMatchClick(i){
+  const el = matchState.els[i];
+  if(matchState.matched.includes(i) || matchState.flipped.includes(i) || matchState.flipped.length>=2) return;
+  matchState.flipped.push(i);
+  el.classList.add("flip");
+  flipCardEl(el, true, matchState.cards[i].text);
+  if(matchState.flipped.length===2){
+    matchState.moves++;
+    updateMatchMeta();
+    const [a,b] = matchState.flipped;
+    if(matchState.cards[a].gi === matchState.cards[b].gi){
+      matchState.matched.push(a,b);
+      matchState.flipped = [];
+      [a,b].forEach(idx=>{ matchState.els[idx].classList.add("matched"); pop(matchState.els[idx], 1.08); });
+      updateMatchMeta();
+      if(matchState.matched.length===matchState.cards.length) fireConfetti({particleCount:120});
+    } else {
+      setTimeout(()=>{
+        [a,b].forEach(idx=>{ matchState.els[idx].classList.remove("flip"); flipCardEl(matchState.els[idx], false, ""); });
+        matchState.flipped = [];
+      }, 800);
+    }
+  }
+}
+
+let sentState = {c1:null, c2:null, c3:null, solved:0};
+function renderSentence(){
+  const box = document.getElementById("pairStage");
+  box.innerHTML = `
+    <p class="lede">Выберите по одному слову из каждого столбика и соберите верное предложение. Собрано верных предложений: <strong id="sSolved">${sentState.solved}</strong></p>
+    <div class="sentence-cols">
+      <div class="sentence-col"><h3>Кто? Что?</h3><div class="chips" id="sCol1"></div></div>
+      <div class="sentence-col"><h3>Какой?</h3><div class="chips" id="sCol2"></div></div>
+      <div class="sentence-col"><h3>Что делает?</h3><div class="chips" id="sCol3"></div></div>
+    </div>
+    <div class="sentence-preview" id="sPreview">…</div>
+    <div class="row" style="justify-content:center; margin-top:10px">
+      <button class="btn" id="sCheck">Проверить</button>
+      <button class="btn ghost sm" id="sClear">Очистить</button>
+    </div>
+    <div class="feedback" id="sFeedback"></div>`;
+  function col(id, arr, key){
+    document.getElementById(id).innerHTML = arr.map(w=>`<button class="chip-btn${sentState[key]===w?" sel":""}" style="background:var(--surface-2)" data-w="${esc(w)}">${esc(w)}</button>`).join("");
+    document.getElementById(id).querySelectorAll("button").forEach(b=>{
+      b.addEventListener("click", ()=>{ sentState[key] = b.dataset.w; renderSentence(); });
+    });
+  }
+  col("sCol1", SENT_COL1, "c1");
+  col("sCol2", SENT_COL2, "c2");
+  col("sCol3", SENT_COL3, "c3");
+
+  let preview = "…";
+  if(sentState.c1){
+    const adj = (sentState.c2 && sentState.c2!=="(без слова)") ? sentState.c2.toLowerCase()+" " : "";
+    const subj = adj ? sentState.c1.toLowerCase() : sentState.c1;
+    const verb = sentState.c3 ? " " + sentState.c3.toLowerCase() : "";
+    const raw = (adj ? adj + subj : subj) + verb + (sentState.c3 ? "." : "");
+    preview = raw.charAt(0).toUpperCase() + raw.slice(1);
+  }
+  document.getElementById("sPreview").textContent = preview;
+
+  document.getElementById("sClear").addEventListener("click", ()=>{ sentState.c1=sentState.c2=sentState.c3=null; renderSentence(); });
+  document.getElementById("sCheck").addEventListener("click", ()=>{
+    const fb = document.getElementById("sFeedback");
+    if(!sentState.c1 || !sentState.c3){
+      fb.className = "feedback no"; fb.textContent = "Выбери хотя бы «Кто? Что?» и «Что делает?»."; return;
+    }
+    const rule = SENT_RULES[sentState.c1];
+    const adjOk = !sentState.c2 || rule.adj.includes(sentState.c2);
+    const verbOk = rule.verbs.includes(sentState.c3);
+    if(adjOk && verbOk){
+      sentState.solved++;
+      fb.className = "feedback ok"; fb.textContent = "Отлично! Предложение верное.";
+      pop(document.getElementById("sPreview"), 1.1);
+      fireConfetti({particleCount:55, spread:55, scalar:.85, origin:{y:.55}});
+      sentState.c1=sentState.c2=sentState.c3=null;
+      setTimeout(renderSentence, 650);
+    } else if(!verbOk){
+      fb.className = "feedback no"; fb.textContent = `Подумай: подходит ли «${sentState.c3.toLowerCase()}» слову «${sentState.c1.toLowerCase()}»?`;
+    } else {
+      fb.className = "feedback no"; fb.textContent = `Подумай: подходит ли признак «${sentState.c2.toLowerCase()}» слову «${sentState.c1.toLowerCase()}»?`;
+    }
+  });
+}
+
+let creativeIdx = 0;
+function renderCreative(){
+  const box = document.getElementById("pairStage");
+  const c = CREATIVE[creativeIdx];
+  box.innerHTML = `
+    <p class="lede">Один партнёр читает задание вслух, второй описывает танец Ортеке, используя слова-подсказки. Потом меняйтесь.</p>
+    <div class="creative-prompt">
+      <p>${esc(c.prompt)}</p>
+      <div class="hint-row">${c.hints.map(h=>`<span class="word-pill">${esc(h)}</span>`).join("")}</div>
+    </div>
+    <div class="row" style="justify-content:center; margin-top:14px"><button class="btn ghost sm" id="cNext">${ICO_SHUFFLE}Другое задание</button></div>`;
+  document.getElementById("cNext").addEventListener("click", ()=>{
+    let n; do{ n = Math.floor(Math.random()*CREATIVE.length); }while(n===creativeIdx && CREATIVE.length>1);
+    creativeIdx = n; renderCreative();
+  });
+}
+
+function renderPair(){
+  if(pairMode==="match"){ if(!matchState) newMatch(); renderMatch(); }
+  else if(pairMode==="sentence") renderSentence();
+  else renderCreative();
+}
+renderPair();
+
+/* ================= SOLO ================= */
+let soloMode = "tf";
+document.getElementById("soloTabs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-s]"); if(!b) return;
+  soloMode = b.dataset.s;
+  document.querySelectorAll("#soloTabs button").forEach(x=>x.classList.toggle("active", x===b));
+  renderSolo();
+});
+document.querySelector('#soloTabs button[data-s="tf"]').classList.add("active");
+
+let tfState = null;
+function newTf(){
+  const pool = shuffle(TF_BOOK.concat(TF_AI));
+  tfState = {pool, idx:0, correct:0, answered:false};
+}
+function renderTf(){
+  const box = document.getElementById("soloStage");
+  if(tfState.idx >= tfState.pool.length){
+    const pct = Math.round(100*tfState.correct/tfState.pool.length);
+    const high = pct>=80;
+    let msg = high ? "Ты настоящий знаток искусства!" : pct>=50 ? "Хорошо, но повтори текст про Ортеке ещё раз." : "Советую перечитать текст об Ортеке на стр. 60.";
+    box.innerHTML = `<div class="result-screen">${high?ICO_TROPHY:""}<div class="big">${tfState.correct} / ${tfState.pool.length}</div><p>${msg}</p>
+      <button class="btn" id="tfAgain">Пройти ещё раз</button></div>`;
+    if(high) fireConfetti();
+    bounceIn(box.querySelectorAll(".result-screen > *"));
+    document.getElementById("tfAgain").addEventListener("click", ()=>{ newTf(); renderTf(); });
+    return;
+  }
+  const t = tfState.pool[tfState.idx];
+  box.innerHTML = `
+    <div class="q-progress">Вопрос ${tfState.idx+1} из ${tfState.pool.length} · правильных: ${tfState.correct}</div>
+    <div class="q-card">
+      <div style="font-weight:800; font-size:1.05rem">${esc(t.statement)}</div>
+      <div class="tf-btns">
+        <button class="btn ghost" data-a="true">${ICO_CHECK}Верно</button>
+        <button class="btn ghost" data-a="false">${ICO_CROSS}Неверно</button>
+      </div>
+      <div class="explain" id="tfExplain">${esc(t.explanation)}</div>
+      <div class="row" style="margin-top:12px"><button class="btn sm" id="tfNext" style="display:none">Далее<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>`;
+  box.querySelectorAll("[data-a]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      if(tfState.answered) return;
+      tfState.answered = true;
+      const ans = b.dataset.a === "true";
+      if(ans === t.isTrue){ tfState.correct++; b.style.outline = "2px solid var(--good)"; pop(b,1.05); }
+      else {
+        b.style.outline = "2px solid var(--bad)";
+        box.querySelectorAll("[data-a]").forEach(x=>{ if((x.dataset.a==="true")===t.isTrue) x.style.outline = "2px solid var(--good)"; });
+      }
+      document.getElementById("tfExplain").classList.add("show");
+      document.getElementById("tfNext").style.display = "inline-flex";
+    });
+  });
+  document.getElementById("tfNext").addEventListener("click", ()=>{ tfState.idx++; tfState.answered=false; renderTf(); });
+}
+
+function makeOrderState(){
+  let items;
+  do{ items = shuffle(PLAN_STEPS); } while(items.every((it,i)=>it.correct===i));
+  return {items, checked:false, revealed:false};
+}
+function renderOrderWidget(container, st, opts){
+  opts = opts || {};
+  container.innerHTML = `<div class="order-list" id="${opts.listId}"></div>`;
+  const list = container.querySelector("#"+opts.listId);
+  function draw(){
+    list.innerHTML = st.items.map((it,i)=>{
+      let cls = "";
+      if(st.checked) cls = (it.correct===i) ? " ok" : " bad";
+      return `<div class="order-item${cls}" data-i="${i}">
+        <span class="num-badge">${i+1}</span>
+        <span class="txt">${esc(it.text)}</span>
+        <span class="arrows">
+          <button data-dir="up" data-i="${i}" ${i===0?"disabled":""}><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button data-dir="down" data-i="${i}" ${i===st.items.length-1?"disabled":""}><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </span>
+      </div>`;
+    }).join("");
+    list.querySelectorAll("button[data-dir]").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        const i = +b.dataset.i;
+        const j = b.dataset.dir==="up" ? i-1 : i+1;
+        if(j<0 || j>=st.items.length) return;
+        [st.items[i], st.items[j]] = [st.items[j], st.items[i]];
+        st.checked = false;
+        draw();
+      });
+    });
+  }
+  draw();
+  return draw;
+}
+
+function renderSolo(){
+  const box = document.getElementById("soloStage");
+  if(soloMode==="tf"){
+    if(!tfState) newTf();
+    renderTf();
+  } else {
+    const st = makeOrderState();
+    box.innerHTML = `<p class="lede">Расставь пункты плана изготовления Ортеке по порядку с помощью стрелок.</p>
+      <div id="soloOrderBox"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="soloCheck">Проверить</button>
+        <button class="btn ghost sm" id="soloShuffle">${ICO_SHUFFLE}Начать заново</button>
+      </div>
+      <div class="explain" id="soloExplain"></div>`;
+    const draw = renderOrderWidget(document.getElementById("soloOrderBox"), st, {listId:"soloList"});
+    document.getElementById("soloCheck").addEventListener("click", ()=>{
+      st.checked = true; draw();
+      const allOk = st.items.every((it,i)=>it.correct===i);
+      const ex = document.getElementById("soloExplain");
+      ex.classList.add("show");
+      ex.textContent = allOk ? "Верно! План расставлен правильно." : "Пока не всё верно — зелёным отмечены пункты на своём месте, красным — нет. Попробуй ещё.";
+      bounceIn(document.querySelectorAll("#soloOrderBox .order-item"));
+      if(allOk) fireConfetti({particleCount:70});
+    });
+    document.getElementById("soloShuffle").addEventListener("click", renderSolo);
+  }
+}
+renderSolo();
+
+/* ================= REFLECTION ================= */
+const mood = lsGet("ortekeMood", {green:0, yellow:0, red:0});
+function renderMood(){
+  const total = mood.green+mood.yellow+mood.red || 1;
+  const rows = [["green","Всё понятно","var(--good)"],["yellow","Есть вопросы","var(--warn)"],["red","Нужна помощь","var(--bad)"]];
+  document.getElementById("moodBars").innerHTML = rows.map(([k,label,color])=>`
+    <div>
+      <div class="row" style="justify-content:space-between"><span style="font-weight:700; font-size:.88rem"><span class="mood-legend-dot" style="background:${color}"></span>${label}</span><span class="muted">${mood[k]}</span></div>
+      <div class="mood-bar-track"><div class="mood-bar-fill" style="width:${Math.round(100*mood[k]/total)}%; background:${color}"></div></div>
+    </div>`).join("");
+}
+document.querySelectorAll(".mood-btn").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    mood[b.dataset.mood]++; lsSet("ortekeMood", mood); renderMood(); pop(b, 1.06);
+  });
+});
+document.getElementById("moodReset").addEventListener("click", ()=>{
+  mood.green=0; mood.yellow=0; mood.red=0; lsSet("ortekeMood", mood); renderMood();
+});
+renderMood();
+
+let rating = lsGet("ortekeRating", 0);
+function renderStars(){
+  const row = document.getElementById("starRow");
+  row.innerHTML = "";
+  for(let i=1;i<=5;i++){
+    const b = document.createElement("button");
+    b.innerHTML = `<svg class="ico-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"/></svg>`;
+    b.className = i<=rating ? "on" : "";
+    b.addEventListener("click", ()=>{ rating = i; lsSet("ortekeRating", rating); renderStars(); if(hasGsap) bounceIn(Array.from(row.children).slice(0,i)); });
+    row.appendChild(b);
+  }
+}
+renderStars();
+
+function bindReflectBox(taId, hintId, key){
+  const ta = document.getElementById(taId);
+  ta.value = lsGet(key, "");
+  let timer = null;
+  ta.addEventListener("input", ()=>{
+    clearTimeout(timer);
+    timer = setTimeout(()=>{
+      lsSet(key, ta.value);
+      const h = document.getElementById(hintId);
+      h.textContent = "Сохранено";
+      setTimeout(()=>{ if(h.textContent==="Сохранено") h.textContent=""; }, 1500);
+    }, 500);
+  });
+}
+bindReflectBox("rKnew","saveKnew","ortekeKnew");
+bindReflectBox("rLearned","saveLearned","ortekeLearned");
+
+/* ================= HOMEWORK ================= */
+const hwState = makeOrderState();
+const hwDraw = renderOrderWidget(document.getElementById("hwOrder"), hwState, {listId:"hwList"});
+document.getElementById("hwCheck").addEventListener("click", ()=>{
+  hwState.checked = true; hwDraw();
+  const allOk = hwState.items.every((it,i)=>it.correct===i);
+  const ex = document.getElementById("hwExplain");
+  ex.classList.add("show");
+  ex.textContent = allOk ? "Верно! Теперь запиши этот порядок в тетради." : "Пока не всё верно — зелёным отмечены пункты на своём месте. Попробуй ещё раз, потом сверься кнопкой «Показать правильный ответ».";
+  bounceIn(document.querySelectorAll("#hwOrder .order-item"));
+  if(allOk) fireConfetti({particleCount:70});
+});
+document.getElementById("hwReveal").addEventListener("click", ()=>{
+  hwState.items = PLAN_STEPS.slice();
+  hwState.checked = true;
+  hwDraw();
+  const ex = document.getElementById("hwExplain");
+  ex.classList.add("show");
+  ex.innerHTML = PLAN_STEPS.map(it=>`<div>${it.correct+1}. ${esc(it.why)}</div>`).join("");
+});
+
+/* ================= AI GENERATOR ================= */
+const ICO_SPARKLE = `<svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z"/></svg>`;
+let aiPool = shuffle(AI_CARDS);
+let aiIdx = 0;
+function renderAiCard(){
+  if(aiIdx >= aiPool.length){ aiPool = shuffle(AI_CARDS); aiIdx = 0; }
+  const c = aiPool[aiIdx];
+  const box = document.getElementById("aiCard");
+  box.innerHTML = `
+    <span class="ai-badge ${c.type}">${ICO_SPARKLE}${c.type==="fact" ? "Факт от ИИ" : "Вопрос для размышления"}</span>
+    <div class="ai-text">${esc(c.text)}</div>`;
+  bounceIn([box]);
+}
+document.getElementById("aiNextBtn").addEventListener("click", ()=>{ aiIdx++; renderAiCard(); });
+renderAiCard();
+
+/* ================= INIT ================= */
+setTab(location.hash ? location.hash.slice(1) : "slides");
+
+})();
+</script>
