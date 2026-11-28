@@ -223,6 +223,24 @@ section.tab.active{display:flex; flex-direction:column; justify-content:center; 
 #aiCard{font-size:1.08rem; font-weight:700}
 #aiCard .ai-text{margin-top:12px; line-height:1.5}
 
+/* ===== AI chat tab ===== */
+.chat-card{display:flex; flex-direction:column; min-height:62vh}
+.chat-log{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:4px 2px 14px; margin-bottom:12px}
+.chat-msg{max-width:84%; padding:10px 14px; border-radius:16px; line-height:1.45; font-weight:600; white-space:pre-wrap; word-break:break-word}
+.chat-msg.user{align-self:flex-end; background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:4px}
+.chat-msg.ai{align-self:flex-start; background:var(--surface-2); color:var(--fg); border:1px solid var(--line); border-bottom-left-radius:4px}
+.chat-msg.ai.loading{opacity:.7; font-style:italic}
+.chat-msg.ai.error{background:rgba(217,75,61,.12); border-color:rgba(217,75,61,.35); color:#b23b2e}
+.chat-form{display:flex; gap:8px}
+.chat-input{flex:1; min-width:0; border:1px solid var(--line); background:var(--surface-2); color:var(--fg); border-radius:999px; padding:11px 18px; font-size:.95rem; font-weight:600; font-family:inherit}
+.chat-input:focus{outline:2px solid var(--accent); outline-offset:1px}
+.chat-form button:disabled{opacity:.6}
+.chat-key-row{display:flex; flex-direction:column; gap:10px; padding:12px 14px; border:1px solid var(--line); background:var(--surface-2); border-radius:14px; margin-bottom:14px}
+.chat-key-hint{margin:0; color:var(--fg-muted); font-size:.85rem; line-height:1.45}
+.chat-key-hint a{color:var(--accent); font-weight:700}
+.chat-key-input-row{display:flex; gap:8px}
+.chat-key-status{display:none; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; font-size:.85rem; color:var(--fg-muted); font-weight:700}
+
 /* ===== team setup / group game ===== */
 .team-setup{display:flex; flex-direction:column; gap:14px}
 .team-count-row{display:flex; gap:8px}
@@ -361,6 +379,7 @@ textarea.reflect-box{
     <button data-tab="reflect"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8 15c1.2 1.3 2.5 2 4 2s2.8-.7 4-2"/></svg>Настроение</button>
     <button data-tab="homework"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>Домашнее задание</button>
     <button data-tab="ai"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z"/><path d="M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7L19 14Z"/></svg>Генератор ИИ</button>
+    <button data-tab="chat"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4V5Z"/><circle cx="8.5" cy="10.3" r=".55" fill="currentColor" stroke="none"/><circle cx="12" cy="10.3" r=".55" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.3" r=".55" fill="currentColor" stroke="none"/></svg>Чат с ИИ</button>
   </nav>
 </header>
 
@@ -512,6 +531,34 @@ textarea.reflect-box{
       <div class="row">
         <button class="btn" id="aiNextBtn">Новая карточка<svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg></button>
       </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-chat">
+    <div class="card chat-card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4V5Z"/></svg></span>
+        <h2>Чат с ИИ</h2>
+      </div>
+      <p class="lede">Напиши вопрос — ответит Gemini. Можно спросить про урок, а можно и про что-то совсем другое.</p>
+
+      <div class="chat-key-row" id="chatKeyRow">
+        <p class="chat-key-hint">Чтобы чат заработал, вставьте свой бесплатный API-ключ Gemini — получить его можно на <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Ключ сохраняется только в вашем браузере и никуда не отправляется, кроме Google.</p>
+        <div class="chat-key-input-row">
+          <input type="password" id="chatKeyInput" class="chat-input" placeholder="Вставьте API-ключ Gemini…" autocomplete="off">
+          <button type="button" class="btn ghost" id="chatKeySave">Сохранить</button>
+        </div>
+      </div>
+      <div class="chat-key-status" id="chatKeyStatus">
+        <span>Ключ Gemini сохранён в этом браузере.</span>
+        <button type="button" class="btn ghost" id="chatKeyChange">Сменить ключ</button>
+      </div>
+
+      <div class="chat-log" id="chatLog"></div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Напиши вопрос…" autocomplete="off" maxlength="2000">
+        <button type="submit" class="btn" id="chatSendBtn">Отправить<svg class="ico" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M14 5l7 7-7 7"/></svg></button>
+      </form>
     </div>
   </section>
 
@@ -679,7 +726,7 @@ const ICO_TROPHY = `<svg class="ico-xl" viewBox="0 0 24 24"><path d="M7 4h10v4a5
 const ICO_SHUFFLE = `<svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg>`;
 
 /* ================= TABS ================= */
-const TABS = ["slides","group","pair","solo","reflect","homework","ai"];
+const TABS = ["slides","group","pair","solo","reflect","homework","ai","chat"];
 function setTab(name){
   if(TABS.indexOf(name)<0) name = "slides";
   TABS.forEach(t=>{
@@ -1275,6 +1322,109 @@ function renderAiCard(){
 }
 document.getElementById("aiNextBtn").addEventListener("click", ()=>{ aiIdx++; renderAiCard(); });
 renderAiCard();
+
+/* ================= AI CHAT (Gemini) ================= */
+// Ключ никогда не хранится в коде страницы — каждый пользователь вводит свой,
+// он сохраняется только в localStorage его собственного браузера.
+const GEMINI_KEY_LS = "ortoke_gemini_api_key";
+const GEMINI_MODEL = "gemini-2.5-flash";
+
+function getGeminiKey(){ return lsGet(GEMINI_KEY_LS, ""); }
+function setGeminiKey(k){ lsSet(GEMINI_KEY_LS, k || ""); }
+
+const chatLog = document.getElementById("chatLog");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatSendBtn = document.getElementById("chatSendBtn");
+const chatKeyRow = document.getElementById("chatKeyRow");
+const chatKeyInput = document.getElementById("chatKeyInput");
+const chatKeySave = document.getElementById("chatKeySave");
+const chatKeyStatus = document.getElementById("chatKeyStatus");
+const chatKeyChange = document.getElementById("chatKeyChange");
+let chatHistory = [];
+
+function refreshChatKeyUI(){
+  const hasKey = !!getGeminiKey();
+  chatKeyRow.style.display = hasKey ? "none" : "flex";
+  chatKeyStatus.style.display = hasKey ? "flex" : "none";
+  chatInput.disabled = !hasKey;
+  chatSendBtn.disabled = !hasKey;
+}
+
+chatKeySave.addEventListener("click", ()=>{
+  const v = chatKeyInput.value.trim();
+  if(!v) return;
+  setGeminiKey(v);
+  chatKeyInput.value = "";
+  refreshChatKeyUI();
+  chatInput.focus();
+});
+chatKeyChange.addEventListener("click", ()=>{
+  setGeminiKey("");
+  refreshChatKeyUI();
+  chatKeyInput.focus();
+});
+
+function addChatBubble(role, text, extraClass){
+  const div = document.createElement("div");
+  div.className = "chat-msg " + (role==="user" ? "user" : "ai") + (extraClass ? " "+extraClass : "");
+  div.textContent = text;
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return div;
+}
+
+async function askGemini(history){
+  const key = getGeminiKey();
+  if(!key) throw new Error("Сначала сохраните свой API-ключ Gemini выше.");
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: history.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
+      generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
+    })
+  });
+  if(!res.ok){
+    let detail = "";
+    try{ const j = await res.json(); detail = (j && j.error && j.error.message) || ""; }catch(e){}
+    throw new Error(detail || ("Ошибка сервера (" + res.status + ")"));
+  }
+  const data = await res.json();
+  const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+  const text = parts ? parts.map(p=>p.text||"").join("") : "";
+  if(!text) throw new Error("Пустой ответ от ИИ");
+  return text;
+}
+
+refreshChatKeyUI();
+addChatBubble("ai", "Привет! Я чат с ИИ (Gemini). Спроси меня о чём угодно — помогу с уроком или отвечу на любой другой вопрос.");
+
+chatForm.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const text = chatInput.value.trim();
+  if(!text || chatSendBtn.disabled) return;
+  addChatBubble("user", text);
+  chatHistory.push({ role:"user", text });
+  chatInput.value = "";
+  chatInput.focus();
+  chatSendBtn.disabled = true;
+  const loadingEl = addChatBubble("ai", "Думаю…", "loading");
+  try{
+    const reply = await askGemini(chatHistory);
+    loadingEl.textContent = reply;
+    loadingEl.classList.remove("loading");
+    chatHistory.push({ role:"model", text: reply });
+  }catch(err){
+    loadingEl.textContent = "Не получилось получить ответ: " + err.message;
+    loadingEl.classList.remove("loading");
+    loadingEl.classList.add("error");
+  }finally{
+    chatSendBtn.disabled = !!getGeminiKey() ? false : true;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+});
 
 /* ================= INIT ================= */
 setTab(location.hash ? location.hash.slice(1) : "slides");
