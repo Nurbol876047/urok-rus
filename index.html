@@ -898,7 +898,9 @@ window.addEventListener("hashchange", ()=> setTab(location.hash.slice(1)));
 
 /* ================= SLIDES ================= */
 const SLIDES = [
-// 0. Классная работа
+// 0. Титульная картинка
+`<div class="slide-img"><img src="slides/slide-01.png" alt="Слайд. Виды искусства. Ортеке — урок для 3 класса" loading="eager"></div>`,
+// 1. Классная работа
 `<div class="slide-eyebrow">30 ноября · Классная работа</div>
 <h2>Виды искусства.<br>Ортеке</h2>
 <p class="lede" style="margin:0">Открытый урок для 3 класса</p>
@@ -907,26 +909,6 @@ const SLIDES = [
   <li><span class="num-badge">2</span> Посмотрим видео и познакомимся с темой.</li>
   <li><span class="num-badge">3</span> Поиграем и повторим правило про глаголы: что делает? — что делают?</li>
 </ul>`,
-// 1. Видео 1 — говорящий ведущий
-`<div class="slide-eyebrow">Видео 1</div>
-<h2>Посмотрим и послушаем</h2>
-<p class="lede" style="margin:0 0 4px">Квест «5 уровней тайны глагола»</p>
-<div class="video-wrap">
-  <video controls preload="metadata" playsinline>
-    <source src="video/kvest-glagol.mp4" type="video/mp4">
-    Ваш браузер не поддерживает воспроизведение видео.
-  </video>
-</div>`,
-// 2. Видео 2 — секрет неопределённой формы глагола
-`<div class="slide-eyebrow">Видео 2</div>
-<h2>Секрет неопределённой формы глагола</h2>
-<div class="video-wrap">
-  <video controls preload="metadata" playsinline>
-    <source src="video/sekret-neopr-forma.mp4" type="video/mp4">
-    Ваш браузер не поддерживает воспроизведение видео.
-  </video>
-</div>`,
-`<div class="slide-img"><img src="slides/slide-01.png" alt="Слайд. Виды искусства. Ортеке — урок для 3 класса" loading="eager"></div>`,
 `<div class="slide-img"><img src="slides/slide-02.png" alt="Слайд. Что мы узнаем на уроке" loading="lazy"></div>`,
 `<div class="slide-img"><img src="slides/slide-03.png" alt="Слайд. Что такое искусство?" loading="lazy"></div>`,
 `<div class="slide-img"><img src="slides/slide-04.png" alt="Слайд. Виды искусства" loading="lazy"></div>`,
@@ -981,11 +963,11 @@ function fillSlideDynamicBits(){
   }
 }
 const SLIDE_THEMES = [
-  {bg:"linear-gradient(155deg,#123B39,#1D8C82)", ink:"#ffffff"}, // 0 классная работа
-  null, null, // 1-2 видео
-  null, null, null, null, null, null, null, null, // 3-10 исходные слайды-картинки
-  {bg:"linear-gradient(155deg,#7a4a1f,#C97A3D)", ink:"#ffffff"}, // 11 про глагол
-  null, null // 12-13 исходные слайды-картинки
+  null, // 0 титульная картинка
+  {bg:"linear-gradient(155deg,#123B39,#1D8C82)", ink:"#ffffff"}, // 1 классная работа
+  null, null, null, null, null, null, null, // 2-8 исходные слайды-картинки
+  {bg:"linear-gradient(155deg,#7a4a1f,#C97A3D)", ink:"#ffffff"}, // 9 про глагол
+  null, null // 10-11 исходные слайды-картинки
 ];
 function renderSlide(dir){
   const content = document.getElementById("slideContent");
