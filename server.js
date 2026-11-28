@@ -47,8 +47,15 @@ app.post("/api/chat", async (req, res) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: "Отвечай кратко и по делу на русском языке, простым текстом без markdown-разметки (без **, #, списков со звёздочками). Всегда заканчивай мысль полностью." }]
+        },
         contents: history.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
-        generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 1536,
+          thinkingConfig: { thinkingBudget: 0 }
+        }
       })
     });
     const data = await upstream.json().catch(() => ({}));
