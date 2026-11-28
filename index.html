@@ -236,6 +236,10 @@ section.tab.active{display:flex; flex-direction:column; justify-content:center; 
 .chat-input:focus{outline:2px solid var(--accent); outline-offset:1px}
 .chat-form button:disabled{opacity:.6}
 
+/* ===== video tab ===== */
+.video-wrap{border-radius:14px; overflow:hidden; background:#000; box-shadow:var(--shadow)}
+.video-wrap video{width:100%; max-height:70vh; display:block}
+
 /* ===== team setup / group game ===== */
 .team-setup{display:flex; flex-direction:column; gap:14px}
 .team-count-row{display:flex; gap:8px}
@@ -375,6 +379,7 @@ textarea.reflect-box{
     <button data-tab="homework"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>Домашнее задание</button>
     <button data-tab="ai"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z"/><path d="M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7L19 14Z"/></svg>Генератор ИИ</button>
     <button data-tab="chat"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4V5Z"/><circle cx="8.5" cy="10.3" r=".55" fill="currentColor" stroke="none"/><circle cx="12" cy="10.3" r=".55" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.3" r=".55" fill="currentColor" stroke="none"/></svg>Чат с ИИ</button>
+    <button data-tab="video"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2.2"/><path d="M16 10.3l5-3v9.4l-5-3Z"/></svg>Видео</button>
   </nav>
 </header>
 
@@ -545,6 +550,22 @@ textarea.reflect-box{
     </div>
   </section>
 
+  <section class="tab" id="tab-video">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2.2"/><path d="M16 10.3l5-3v9.4l-5-3Z"/></svg></span>
+        <h2>Видео</h2>
+      </div>
+      <p class="lede">Квест «5 уровней тайны глагола» — посмотри видео и выполни задания из урока.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="video/kvest-glagol.mp4" type="video/mp4">
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -709,7 +730,7 @@ const ICO_TROPHY = `<svg class="ico-xl" viewBox="0 0 24 24"><path d="M7 4h10v4a5
 const ICO_SHUFFLE = `<svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg>`;
 
 /* ================= TABS ================= */
-const TABS = ["slides","group","pair","solo","reflect","homework","ai","chat"];
+const TABS = ["slides","group","pair","solo","reflect","homework","ai","chat","video"];
 function setTab(name){
   if(TABS.indexOf(name)<0) name = "slides";
   TABS.forEach(t=>{
