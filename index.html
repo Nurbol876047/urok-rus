@@ -240,6 +240,13 @@ section.tab.active{display:flex; flex-direction:column; justify-content:center; 
 .video-wrap{border-radius:14px; overflow:hidden; background:#000; box-shadow:var(--shadow)}
 .video-wrap video{width:100%; max-height:70vh; display:block}
 
+/* ===== fizminutka tab ===== */
+.fiz-card{background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:22px; text-align:center}
+.fiz-card .fiz-step{font-weight:800; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; font-size:.8rem; margin-bottom:8px}
+.fiz-card h3{margin:0 0 10px; font-size:1.3rem; font-family:'Fredoka',sans-serif}
+.fiz-card p{margin:0; font-weight:600; font-size:1.05rem; line-height:1.5}
+.fiz-card .fiz-count{margin-top:12px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap}
+
 /* ===== team setup / group game ===== */
 .team-setup{display:flex; flex-direction:column; gap:14px}
 .team-count-row{display:flex; gap:8px}
@@ -371,6 +378,7 @@ textarea.reflect-box{
     </div>
   </div>
   <nav class="tabs wrap" id="tabNav">
+    <button data-tab="fizminutka"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="4.2" r="1.8"/><path d="M12 7v5.5l-3.5 5.5"/><path d="M12 12.5l3.5 5.5"/><path d="M12 9l-4.5 2"/><path d="M12 9l4.5 2"/></svg>Физзарядка</button>
     <button data-tab="slides"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 0v13c-3-1.3-6-1.3-9 0v-13Z"/><path d="M21 5.5c-3-1.3-6-1.3-9 0v13c3-1.3 6-1.3 9 0v-13Z"/></svg>Вспоминаем</button>
     <button data-tab="group"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.4"/><path d="M3.5 20c0-3.3 2.3-5.5 5-5.5s5 2.2 5 5.5"/><path d="M13.6 20c.2-2.4 1.6-4 3.9-4 2.2 0 3.8 1.6 4 4"/></svg>Команды</button>
     <button data-tab="pair"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.2"/><circle cx="15.5" cy="12" r="6.2"/></svg>Пары</button>
@@ -384,6 +392,22 @@ textarea.reflect-box{
 </header>
 
 <main class="wrap">
+
+  <!-- ===================== ФИЗЗАРЯДКА ===================== -->
+  <section class="tab" id="tab-fizminutka">
+    <div class="card">
+      <div class="section-head">
+        <span class="icon-circle"><svg class="ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="4.2" r="1.8"/><path d="M12 7v5.5l-3.5 5.5"/><path d="M12 12.5l3.5 5.5"/><path d="M12 9l-4.5 2"/><path d="M12 9l4.5 2"/></svg></span>
+        <h2>Физзарядка: танцуем, как Ортеке!</h2>
+      </div>
+      <p class="lede">Встаём из-за парт. Сначала повторяем движения козлика Ортеке под кюй, потом — обычная зарядка. Учитель читает шаг вслух и нажимает «Следующее движение», дети повторяют.</p>
+      <div class="fiz-card" id="fizCard"></div>
+      <div class="row" style="justify-content:center; margin-top:14px">
+        <button class="btn ghost sm" id="fizPrev"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Назад</button>
+        <button class="btn" id="fizNext">Следующее движение<svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
 
   <!-- ===================== PRESENTATION ===================== -->
   <section class="tab" id="tab-slides">
@@ -440,6 +464,7 @@ textarea.reflect-box{
         <button data-p="match"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Пары глаголов</button>
         <button data-p="sentence"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Собери предложение</button>
         <button data-p="creative"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.5 6.5 0 0 1-8.5 6.5c-1 0-2-.15-2.9-.43L4 19l1.3-3.9A6.4 6.4 0 0 1 4 11.5 8.5 6.5 0 0 1 12.5 5 8.5 6.5 0 0 1 21 11.5Z"/></svg>Опиши танец</button>
+        <button data-p="weather"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="12" r="4.5"/><path d="M9 3v2M9 19v2M3 12H1M19 12h-2M4.8 6.3l1.4 1.4M14.8 6.3l-1.4 1.4"/></svg>Какая погода?</button>
       </div>
       <div id="pairStage"></div>
     </div>
@@ -642,7 +667,12 @@ const VERB_PAIRS = [
   {s:"танцует", p:"танцуют"},
   {s:"играет", p:"играют"},
   {s:"прыгает", p:"прыгают"},
-  {s:"делает", p:"делают"}
+  {s:"делает", p:"делают"},
+  {s:"выступает", p:"выступают"},
+  {s:"кружится", p:"кружатся"},
+  {s:"звучит", p:"звучат"},
+  {s:"наблюдает", p:"наблюдают"},
+  {s:"вырезает", p:"вырезают"}
 ];
 
 const TF_BOOK = [
@@ -676,8 +706,14 @@ const QUIZ_AI = [
   {question:"Что из перечисленного НЕ является видом искусства?", options:["Театр","Кино","Спорт","Литература"], correctIndex:2, explanation:"Спорт – это физическая активность, а не искусство."},
   {question:"Какой вид искусства создаёт красивые дома и здания?", options:["Музыка","Архитектура","Живопись","Танец"], correctIndex:1, explanation:"Архитектура – это искусство проектирования и строительства зданий."},
   {question:"Фестиваль «Ортеке» – это фестиваль каких театров?", options:["Оперных","Драматических","Кукольных","Музыкальных"], correctIndex:2, explanation:"Это международный фестиваль театров кукол «Ортеке»."},
-  {question:"Выбери правильное слово: Козлик весело _______.", options:["прыгаешь","прыгают","прыгает","прыгаем"], correctIndex:2, explanation:"К слову «козлик» (он) подходит глагол «прыгает»."},
-  {question:"Выбери правильное слово: Музыкант и козлик вместе _______.", options:["выступает","выступают","выступаешь","выступаем"], correctIndex:1, explanation:"К словам «музыкант и козлик» (они) подходит глагол «выступают»."}
+  {question:"Выбери правильное слово: Козлик весело _______.", options:["прыгаешь","прыгают","прыгает","прыгаем"], correctIndex:2, explanation:"Правило: подлежащее «козлик» (он) — единственное число, поэтому глагол «прыгает»."},
+  {question:"Выбери правильное слово: Музыкант и козлик вместе _______.", options:["выступает","выступают","выступаешь","выступаем"], correctIndex:1, explanation:"Правило: подлежащее «музыкант и козлик» (они) — множественное число, поэтому глагол «выступают»."},
+  {question:"Выбери правильное слово: Домбра весело _______.", options:["звучим","звучит","звучат","звучишь"], correctIndex:1, explanation:"Правило: подлежащее «домбра» (она) — единственное число, поэтому глагол «звучит»."},
+  {question:"Выбери правильное слово: Музыканты на фестивале _______ разные мелодии.", options:["играет","играют","играю","играем"], correctIndex:1, explanation:"Правило: подлежащее «музыканты» (они) — множественное число, поэтому глагол «играют»."},
+  {question:"Выбери правильное слово: Зрители в зале _______ за выступлением.", options:["наблюдает","наблюдают","наблюдаю","наблюдаешь"], correctIndex:1, explanation:"Правило: подлежащее «зрители» (они) — множественное число, поэтому глагол «наблюдают»."},
+  {question:"Выбери правильное слово: Мастер аккуратно _______ новую игрушку.", options:["вырезают","вырезаю","вырезает","вырезаешь"], correctIndex:2, explanation:"Правило: подлежащее «мастер» (он) — единственное число, поэтому глагол «вырезает»."},
+  {question:"Выбери правильное слово: Дети на уроке внимательно _______ историю.", options:["слушают","слушает","слушаю","слушаешь"], correctIndex:0, explanation:"Правило: подлежащее «дети» (они) — множественное число, поэтому глагол «слушают»."},
+  {question:"Выбери правильное слово: Нить от игрушки _______ к пальцу музыканта.", options:["привязаны","привязана","привязан","привязываем"], correctIndex:1, explanation:"Правило: подлежащее «нить» (она) — единственное число, поэтому «привязана»."}
 ];
 
 const CREATIVE = [
@@ -724,13 +760,57 @@ const SENT_RULES = {
   "Козлик":{adj:["(без слова)","Деревянный"], verbs:["Танцует","Прыгает"]}
 };
 
+const WEATHER_QA = [
+  {q:"Какая сегодня погода?", a:"Сегодня погода пасмурная."},
+  {q:"Какое небо сегодня утром?", a:"Утром небо серое, облачное."},
+  {q:"Какой ветер на улице?", a:"На улице сильный, холодный ветер."},
+  {q:"Какой сегодня день — тёплый или холодный?", a:"Сегодня день холодный."},
+  {q:"Какое солнце сегодня?", a:"Сегодня солнца почти нет, небо пасмурное."},
+  {q:"Какая погода бывает зимой?", a:"Зимой погода морозная, снежная, иногда метельная."},
+  {q:"Какая погода бывает летом?", a:"Летом погода тёплая, солнечная, иногда дождливая."},
+  {q:"Какой дождь идёт сегодня?", a:"Сегодня идёт мелкий, моросящий дождь."},
+  {q:"Какая погода бывает осенью?", a:"Осенью погода дождливая, ветреная, пасмурная."},
+  {q:"Какая погода бывает весной?", a:"Весной погода переменчивая: то солнечная, то дождливая."}
+];
+
 const ICO_CHECK = `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16.4 9"/></svg>`;
 const ICO_CROSS = `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`;
 const ICO_TROPHY = `<svg class="ico-xl" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 3"/><path d="M17 5h3a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M8 20h8"/><path d="M9 20c0-2 1.2-3 3-3s3 1 3 3"/></svg>`;
 const ICO_SHUFFLE = `<svg class="ico" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M5 15a8 8 0 0 0 14-5"/><path d="M19 9A8 8 0 0 0 5 14"/></svg>`;
 
+const FIZ_STEPS = [
+  {group:"Танец Ортеке", title:"Нитки-ниточки", text:"Встаньте прямо. Представьте, что к вашим рукам и ногам привязаны ниточки, как у игрушки Ортеке. Слегка потрясите руками и ногами — ниточки «дёргаются».", count:"1–2"},
+  {group:"Танец Ортеке", title:"Козлик прыгает", text:"На счёт «раз-два» — лёгкий прыжок на месте, как козлик Ортеке. Руки слегка подняты, будто на ниточках.", count:"раз-два, раз-два"},
+  {group:"Танец Ортеке", title:"Поворот вправо", text:"«Три-четыре» — поворот вправо, покачивая руками, будто дёргаете за ниточки козлика.", count:"три-четыре"},
+  {group:"Танец Ортеке", title:"Поворот влево", text:"«Пять-шесть» — поворот влево, так же покачивая руками.", count:"пять-шесть"},
+  {group:"Танец Ортеке", title:"Приседание", text:"«Семь-восемь» — присели, как будто козлик наклонился к земле, и встали.", count:"семь-восемь"},
+  {group:"Танец Ортеке", title:"Быстрый кюй", text:"Музыка (кюй) ускоряется — повторите прыжки и повороты быстрее и веселее, как настоящий Ортеке!", count:"2 раза быстро"},
+  {group:"Физкультура", title:"Руки вверх-вниз", text:"Поднимите руки вверх, потянитесь, опустите вниз. Повторите.", count:"4 раза"},
+  {group:"Физкультура", title:"Наклоны в стороны", text:"Руки на поясе, наклоняйтесь вправо и влево.", count:"4 раза"},
+  {group:"Физкультура", title:"Прыжки на месте", text:"Лёгкие прыжки на двух ногах на месте.", count:"8 раз"},
+  {group:"Физкультура", title:"Ходьба на месте", text:"Спокойная ходьба на месте, руки свободно двигаются. Дышим ровно и садимся за парты.", count:"6–8 шагов"}
+];
+let fizIdx = 0;
+function renderFiz(){
+  const step = FIZ_STEPS[fizIdx];
+  document.getElementById("fizCard").innerHTML = `
+    <div class="fiz-step">${esc(step.group)} · Движение ${fizIdx+1} из ${FIZ_STEPS.length}</div>
+    <h3>${esc(step.title)}</h3>
+    <p>${esc(step.text)}</p>
+    <div class="fiz-count"><span class="word-pill">${esc(step.count)}</span></div>`;
+  document.getElementById("fizPrev").disabled = fizIdx===0;
+  bounceIn([document.getElementById("fizCard")]);
+}
+document.getElementById("fizPrev").addEventListener("click", ()=>{ if(fizIdx>0){ fizIdx--; renderFiz(); } });
+document.getElementById("fizNext").addEventListener("click", ()=>{
+  fizIdx = (fizIdx+1) % FIZ_STEPS.length;
+  if(fizIdx===0) fireConfetti({particleCount:70});
+  renderFiz();
+});
+renderFiz();
+
 /* ================= TABS ================= */
-const TABS = ["slides","group","pair","solo","reflect","homework","ai","chat","video"];
+const TABS = ["fizminutka","slides","group","pair","solo","reflect","homework","ai","chat","video"];
 function setTab(name){
   if(TABS.indexOf(name)<0) name = "slides";
   TABS.forEach(t=>{
@@ -749,17 +829,56 @@ window.addEventListener("hashchange", ()=> setTab(location.hash.slice(1)));
 
 /* ================= SLIDES ================= */
 const SLIDES = [
-`<div class="slide-img"><img src="slides/slide-01.png" alt="Слайд 1. Виды искусства. Ортеке — урок для 3 класса" loading="eager"></div>`,
-`<div class="slide-img"><img src="slides/slide-02.png" alt="Слайд 2. Что мы узнаем на уроке" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-03.png" alt="Слайд 3. Что такое искусство?" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-04.png" alt="Слайд 4. Виды искусства" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-05.png" alt="Слайд 5. Искусство казахского народа" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-06.png" alt="Слайд 6. Знакомьтесь: ортеке" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-07.png" alt="Слайд 7. Как устроено ортеке" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-08.png" alt="Слайд 8. Ортеке — это сразу несколько искусств" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-09.png" alt="Слайд 9. Интересно знать" loading="lazy"></div>`,
-`<div class="slide-img"><img src="slides/slide-10.png" alt="Слайд 10. Проверь себя" loading="lazy"></div>`
+// 0. Классная работа
+`<div class="slide-eyebrow">30 ноября · Классная работа</div>
+<h2>Виды искусства.<br>Ортеке</h2>
+<p class="lede" style="margin:0">Открытый урок для 3 класса</p>
+<ul class="goal-list">
+  <li><span class="num-badge">1</span> Запишем в тетради дату, «Классная работа» и тему урока.</li>
+  <li><span class="num-badge">2</span> Посмотрим видео и познакомимся с темой.</li>
+  <li><span class="num-badge">3</span> Поиграем и повторим правило про глаголы: что делает? — что делают?</li>
+</ul>`,
+// 1. Видео с говорящим ведущим
+`<div class="slide-eyebrow">Видео</div>
+<h2>Посмотрим и послушаем</h2>
+<p class="lede" style="margin:0 0 4px">Квест «5 уровней тайны глагола»</p>
+<div class="video-wrap">
+  <video controls preload="metadata" playsinline>
+    <source src="video/kvest-glagol.mp4" type="video/mp4">
+    Ваш браузер не поддерживает воспроизведение видео.
+  </video>
+</div>`,
+`<div class="slide-img"><img src="slides/slide-01.png" alt="Слайд. Виды искусства. Ортеке — урок для 3 класса" loading="eager"></div>`,
+`<div class="slide-img"><img src="slides/slide-02.png" alt="Слайд. Что мы узнаем на уроке" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-03.png" alt="Слайд. Что такое искусство?" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-04.png" alt="Слайд. Виды искусства" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-05.png" alt="Слайд. Искусство казахского народа" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-06.png" alt="Слайд. Знакомьтесь: ортеке" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-07.png" alt="Слайд. Как устроено ортеке" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-08.png" alt="Слайд. Ортеке — это сразу несколько искусств" loading="lazy"></div>`,
+// 10. Глагол: правило и примеры
+`<div class="slide-eyebrow">Правило</div>
+<h2>Что такое глагол?</h2>
+<p class="lede">Глагол — это часть речи, которая называет действие предмета. Глагол отвечает на вопросы: что делает? что делают? что делал? что будет делать?</p>
+<table class="verb-table">
+  <tr><th>Один (ед. число)</th><th>Много (мн. число)</th></tr>
+  <tr><td>Козлик танцует</td><td>Козлики танцуют</td></tr>
+  <tr><td>Музыкант играет</td><td>Музыканты играют</td></tr>
+  <tr><td>Ребёнок прыгает</td><td>Дети прыгают</td></tr>
+  <tr><td>Артист выступает</td><td>Артисты выступают</td></tr>
+  <tr><td>Зритель наблюдает</td><td>Зрители наблюдают</td></tr>
+  <tr><td>Мастер вырезает</td><td>Мастера вырезают</td></tr>
+</table>
+<div class="icon-strip">
+  <span class="is-item">что делает?</span>
+  <span class="is-item">что делают?</span>
+  <span class="is-item">что делал?</span>
+  <span class="is-item">что будет делать?</span>
+</div>`,
+`<div class="slide-img"><img src="slides/slide-09.png" alt="Слайд. Интересно знать" loading="lazy"></div>`,
+`<div class="slide-img"><img src="slides/slide-10.png" alt="Слайд. Проверь себя" loading="lazy"></div>`
 ];
+const SLIDE_IMG_RE = /class="slide-img"/;
 
 let slideIdx = 0;
 function fillSlideDynamicBits(){
@@ -783,13 +902,20 @@ function fillSlideDynamicBits(){
     });
   }
 }
-const SLIDE_THEMES = [null, null, null, null, null, null, null, null, null, null];
+const SLIDE_THEMES = [
+  {bg:"linear-gradient(155deg,#123B39,#1D8C82)", ink:"#ffffff"}, // 0 классная работа
+  null, // 1 видео
+  null, null, null, null, null, null, null, null, // 2-9 исходные слайды-картинки
+  {bg:"linear-gradient(155deg,#7a4a1f,#C97A3D)", ink:"#ffffff"}, // 10 про глагол
+  null, null // 11-12 исходные слайды-картинки
+];
 function renderSlide(dir){
   const content = document.getElementById("slideContent");
   const stage = document.getElementById("slideStage");
   const apply = ()=>{
     content.innerHTML = SLIDES[slideIdx];
     fillSlideDynamicBits();
+    stage.classList.toggle("img-mode", SLIDE_IMG_RE.test(SLIDES[slideIdx]));
     const theme = SLIDE_THEMES[slideIdx];
     if(theme){
       stage.classList.add("themed");
@@ -1108,9 +1234,29 @@ function renderCreative(){
   });
 }
 
+function renderWeather(){
+  const box = document.getElementById("pairStage");
+  box.innerHTML = `
+    <p class="lede">Один партнёр читает вопрос, второй отвечает полным предложением. Нажмите на карточку, чтобы увидеть пример ответа, потом меняйтесь ролями.</p>
+    <div class="flip-grid" id="weatherGrid"></div>`;
+  const grid = document.getElementById("weatherGrid");
+  grid.innerHTML = WEATHER_QA.map((item,i)=>`
+    <div class="flip-card" data-i="${i}">
+      <span>${esc(item.q)}</span>
+      <span class="result">${esc(item.a)}</span>
+    </div>`).join("");
+  grid.querySelectorAll(".flip-card").forEach(card=>{
+    card.addEventListener("click", ()=>{
+      card.classList.toggle("shown");
+      pop(card, 1.015);
+    });
+  });
+}
+
 function renderPair(){
   if(pairMode==="match"){ if(!matchState) newMatch(); renderMatch(); }
   else if(pairMode==="sentence") renderSentence();
+  else if(pairMode==="weather") renderWeather();
   else renderCreative();
 }
 renderPair();
