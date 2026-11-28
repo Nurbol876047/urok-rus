@@ -235,11 +235,6 @@ section.tab.active{display:flex; flex-direction:column; justify-content:center; 
 .chat-input{flex:1; min-width:0; border:1px solid var(--line); background:var(--surface-2); color:var(--fg); border-radius:999px; padding:11px 18px; font-size:.95rem; font-weight:600; font-family:inherit}
 .chat-input:focus{outline:2px solid var(--accent); outline-offset:1px}
 .chat-form button:disabled{opacity:.6}
-.chat-key-row{display:flex; flex-direction:column; gap:10px; padding:12px 14px; border:1px solid var(--line); background:var(--surface-2); border-radius:14px; margin-bottom:14px}
-.chat-key-hint{margin:0; color:var(--fg-muted); font-size:.85rem; line-height:1.45}
-.chat-key-hint a{color:var(--accent); font-weight:700}
-.chat-key-input-row{display:flex; gap:8px}
-.chat-key-status{display:none; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; font-size:.85rem; color:var(--fg-muted); font-weight:700}
 
 /* ===== team setup / group game ===== */
 .team-setup{display:flex; flex-direction:column; gap:14px}
@@ -541,18 +536,6 @@ textarea.reflect-box{
         <h2>Чат с ИИ</h2>
       </div>
       <p class="lede">Напиши вопрос — ответит Gemini. Можно спросить про урок, а можно и про что-то совсем другое.</p>
-
-      <div class="chat-key-row" id="chatKeyRow">
-        <p class="chat-key-hint">Чтобы чат заработал, вставьте свой бесплатный API-ключ Gemini — получить его можно на <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Ключ сохраняется только в вашем браузере и никуда не отправляется, кроме Google.</p>
-        <div class="chat-key-input-row">
-          <input type="password" id="chatKeyInput" class="chat-input" placeholder="Вставьте API-ключ Gemini…" autocomplete="off">
-          <button type="button" class="btn ghost" id="chatKeySave">Сохранить</button>
-        </div>
-      </div>
-      <div class="chat-key-status" id="chatKeyStatus">
-        <span>Ключ Gemini сохранён в этом браузере.</span>
-        <button type="button" class="btn ghost" id="chatKeyChange">Сменить ключ</button>
-      </div>
 
       <div class="chat-log" id="chatLog"></div>
       <form class="chat-form" id="chatForm">
@@ -1323,47 +1306,14 @@ function renderAiCard(){
 document.getElementById("aiNextBtn").addEventListener("click", ()=>{ aiIdx++; renderAiCard(); });
 renderAiCard();
 
-/* ================= AI CHAT (Gemini) ================= */
-// Ключ никогда не хранится в коде страницы — каждый пользователь вводит свой,
-// он сохраняется только в localStorage его собственного браузера.
-const GEMINI_KEY_LS = "ortoke_gemini_api_key";
-const GEMINI_MODEL = "gemini-2.5-flash";
-
-function getGeminiKey(){ return lsGet(GEMINI_KEY_LS, ""); }
-function setGeminiKey(k){ lsSet(GEMINI_KEY_LS, k || ""); }
-
+/* ================= AI CHAT (Gemini, via server proxy) ================= */
+// Ключ Gemini хранится только на сервере (переменная окружения GEMINI_API_KEY)
+// и запрашивается через /api/chat — в браузер он никогда не попадает.
 const chatLog = document.getElementById("chatLog");
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
 const chatSendBtn = document.getElementById("chatSendBtn");
-const chatKeyRow = document.getElementById("chatKeyRow");
-const chatKeyInput = document.getElementById("chatKeyInput");
-const chatKeySave = document.getElementById("chatKeySave");
-const chatKeyStatus = document.getElementById("chatKeyStatus");
-const chatKeyChange = document.getElementById("chatKeyChange");
 let chatHistory = [];
-
-function refreshChatKeyUI(){
-  const hasKey = !!getGeminiKey();
-  chatKeyRow.style.display = hasKey ? "none" : "flex";
-  chatKeyStatus.style.display = hasKey ? "flex" : "none";
-  chatInput.disabled = !hasKey;
-  chatSendBtn.disabled = !hasKey;
-}
-
-chatKeySave.addEventListener("click", ()=>{
-  const v = chatKeyInput.value.trim();
-  if(!v) return;
-  setGeminiKey(v);
-  chatKeyInput.value = "";
-  refreshChatKeyUI();
-  chatInput.focus();
-});
-chatKeyChange.addEventListener("click", ()=>{
-  setGeminiKey("");
-  refreshChatKeyUI();
-  chatKeyInput.focus();
-});
 
 function addChatBubble(role, text, extraClass){
   const div = document.createElement("div");
@@ -1374,31 +1324,18 @@ function addChatBubble(role, text, extraClass){
   return div;
 }
 
-async function askGemini(history){
-  const key = getGeminiKey();
-  if(!key) throw new Error("Сначала сохраните свой API-ключ Gemini выше.");
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
-  const res = await fetch(url, {
+async function askServer(history){
+  const res = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: history.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
-      generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
-    })
+    body: JSON.stringify({ history })
   });
-  if(!res.ok){
-    let detail = "";
-    try{ const j = await res.json(); detail = (j && j.error && j.error.message) || ""; }catch(e){}
-    throw new Error(detail || ("Ошибка сервера (" + res.status + ")"));
-  }
-  const data = await res.json();
-  const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-  const text = parts ? parts.map(p=>p.text||"").join("") : "";
-  if(!text) throw new Error("Пустой ответ от ИИ");
-  return text;
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || ("Ошибка сервера (" + res.status + ")"));
+  if(!data.text) throw new Error("Пустой ответ от ИИ");
+  return data.text;
 }
 
-refreshChatKeyUI();
 addChatBubble("ai", "Привет! Я чат с ИИ (Gemini). Спроси меня о чём угодно — помогу с уроком или отвечу на любой другой вопрос.");
 
 chatForm.addEventListener("submit", async (e)=>{
@@ -1412,7 +1349,7 @@ chatForm.addEventListener("submit", async (e)=>{
   chatSendBtn.disabled = true;
   const loadingEl = addChatBubble("ai", "Думаю…", "loading");
   try{
-    const reply = await askGemini(chatHistory);
+    const reply = await askServer(chatHistory);
     loadingEl.textContent = reply;
     loadingEl.classList.remove("loading");
     chatHistory.push({ role:"model", text: reply });
@@ -1421,7 +1358,7 @@ chatForm.addEventListener("submit", async (e)=>{
     loadingEl.classList.remove("loading");
     loadingEl.classList.add("error");
   }finally{
-    chatSendBtn.disabled = !!getGeminiKey() ? false : true;
+    chatSendBtn.disabled = false;
     chatLog.scrollTop = chatLog.scrollHeight;
   }
 });
